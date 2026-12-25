@@ -78,15 +78,17 @@ export function Footer({ language, onNavigate }: FooterProps) {
               href={OFFICIAL_LINKS.telegramSupport}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Open Telegram Support"
+              title="Telegram Support"
               className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#26A5E4] hover:text-[#5bc0f8] transition-colors self-start md:self-auto"
             >
               <TelegramIcon className="w-4 h-4 shrink-0" />
-              <span>Telegram Support (t.me/bkstudyzone)</span>
+              <span>Telegram Support</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div className="flex flex-wrap items-center gap-3.5">
             {SOCIAL_ITEMS.map(({ name, handle, href, Icon, brandClass }) => (
               <a
                 key={name}
@@ -94,18 +96,13 @@ export function Footer({ language, onNavigate }: FooterProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${name} (${handle}) — opens in a new tab`}
-                className={`group flex items-center justify-between gap-3 p-4 rounded-xl bg-white/[0.03] border border-white/10 transition-all duration-200 hover:-translate-y-0.5 ${brandClass}`}
+                title={`${name} — ${handle}`}
+                className={`group inline-flex items-center gap-3 px-4 py-3 rounded-xl bg-white/[0.03] border border-white/10 transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.03] ${brandClass}`}
               >
-                <div className="flex items-center gap-3.5 min-w-0">
-                  <span className="flex items-center justify-center w-10 h-10 rounded-lg bg-white/[0.06] shrink-0 transition-transform duration-200 group-hover:scale-110">
-                    <Icon className="w-5 h-5" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-sm font-semibold text-white truncate">{name}</p>
-                    <p className="text-xs text-slate-400 truncate">{handle}</p>
-                  </div>
-                </div>
-                <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-white shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <span className="flex items-center justify-center w-9 h-9 rounded-lg bg-white/[0.06] shrink-0 transition-transform duration-200 group-hover:scale-110">
+                  <Icon className="w-5 h-5" />
+                </span>
+                <span className="text-sm font-medium text-white">{name}</span>
               </a>
             ))}
           </div>
@@ -213,10 +210,12 @@ export function Footer({ language, onNavigate }: FooterProps) {
                   href={OFFICIAL_LINKS.telegramSupport}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Open Telegram Support"
+                  title="Telegram Support"
                   className="inline-flex items-center gap-2.5 text-slate-200 hover:text-[#26A5E4] transition-colors"
                 >
                   <TelegramIcon className="w-4 h-4 text-[#26A5E4] shrink-0" />
-                  <span>t.me/bkstudyzone</span>
+                  <span>Telegram Support</span>
                 </a>
               </li>
               <li>
@@ -224,6 +223,8 @@ export function Footer({ language, onNavigate }: FooterProps) {
                   href={OFFICIAL_LINKS.apkRelease}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Download latest Study Zone APK release"
+                  title="Official Study Zone APK Release"
                   className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-cyan-500/10 border border-cyan-400/35 text-xs font-semibold text-cyan-300 hover:bg-cyan-500/20 transition-colors mt-1"
                 >
                   <Download className="w-3.5 h-3.5" />
@@ -241,10 +242,12 @@ export function Footer({ language, onNavigate }: FooterProps) {
             href={OFFICIAL_LINKS.githubRepo}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Open TEAMVB Study Zone GitHub repository"
+            title="GitHub Repository"
             className="inline-flex items-center gap-1.5 text-slate-300 hover:text-cyan-300 transition-colors"
           >
-            <GitHubIcon className="w-3.5 h-3.5" />
-            <span>bhairamdeen75-png/Study-Zone</span>
+            <GitHubIcon className="w-4 h-4" />
+            <span>GitHub Repository</span>
           </a>
         </div>
       </div>

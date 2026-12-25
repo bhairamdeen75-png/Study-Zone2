@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { BRAND_ASSETS, assetUrl } from '../data/brand';
 import {
+  SceneControlState,
   attachRoomEnvironment,
   createFramePacer,
   createRoundedRectShape,
+  createSceneOrbitControls,
   createStudioRenderer,
   detectSoftwareGl,
   disposeSceneResources,
@@ -17,7 +19,11 @@ type PreviewScreenKey = 'books-store' | 'up-board-hub' | 'focus-timer' | 'study-
 interface StudyZonePhonesCanvasProps {
   activeScreen: PreviewScreenKey;
   force2D?: boolean;
+  controlsState?: SceneControlState;
 }
+
+const DEFAULT_PHONE_CAM = new THREE.Vector3(0, 0.2, 6.2);
+const DEFAULT_PHONE_TARGET = new THREE.Vector3(0, 0, 0);
 
 const SCREEN_CONTENT: Record<
   PreviewScreenKey,
@@ -152,11 +158,38 @@ function drawPreviewScreenCanvas(
 export function StudyZonePhonesCanvas({
   activeScreen,
   force2D = false,
+  controlsState,
 }: StudyZonePhonesCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const screenCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const screenTexRef = useRef<THREE.CanvasTexture | null>(null);
+  const controlsRef = useRef<ReturnType<typeof createSceneOrbitControls> | null>(null);
+  const resetAnimRef = useRef(false);
+  const interactiveRef = useRef(controlsState?.interactive ?? false);
+  const autoRotateRef = useRef(controlsState?.autoRotate ?? false);
   const [fallbackActive, setFallbackActive] = useState(force2D);
+
+  interactiveRef.current = controlsState?.interactive ?? false;
+  autoRotateRef.current = controlsState?.autoRotate ?? false;
+
+  useEffect(() => {
+    if (controlsRef.current) {
+      controlsRef.current.autoRotate = autoRotateRef.current;
+      const isFine = window.matchMedia('(pointer: fine)').matches;
+      controlsRef.current.enabled = interactiveRef.current || isFine;
+      if (controlsRef.current.domElement) {
+        controlsRef.current.domElement.style.touchAction = interactiveRef.current
+          ? 'none'
+          : 'pan-y';
+      }
+    }
+  }, [controlsState?.interactive, controlsState?.autoRotate]);
+
+  useEffect(() => {
+    if ((controlsState?.resetSeq ?? 0) > 0) {
+      resetAnimRef.current = true;
+    }
+  }, [controlsState?.resetSeq]);
 
   // Dynamically repaint Phone B CanvasTexture whenever activeScreen changes
   useEffect(() => {
@@ -190,7 +223,22 @@ export function StudyZonePhonesCanvas({
       0.1,
       40
     );
-    camera.position.set(0, 0.2, 6.2);
+    camera.position.copy(DEFAULT_PHONE_CAM);
+
+    const controls = createSceneOrbitControls(camera, renderer.domElement, {
+      target: [DEFAULT_PHONE_TARGET.x, DEFAULT_PHONE_TARGET.y, DEFAULT_PHONE_TARGET.z],
+      minDistance: 3.4,
+      maxDistance: 12,
+      autoRotateSpeed: 0.9,
+    });
+    const isFine = window.matchMedia('(pointer: fine)').matches;
+    controls.enabled = interactiveRef.current || isFine;
+    controls.autoRotate = autoRotateRef.current;
+    renderer.domElement.style.touchAction = interactiveRef.current ? 'none' : 'pan-y';
+    controls.addEventListener('start', () => {
+      resetAnimRef.current = false;
+    });
+    controlsRef.current = controls;
 
     scene.add(new THREE.HemisphereLight(0x93c5fd, 0x0f172a, 0.8));
     const key = new THREE.DirectionalLight(0xfff1dc, 1.85);
@@ -340,25 +388,19 @@ export function StudyZonePhonesCanvas({
 
       if (isVisible && !document.hidden) {
         elapsed += dt;
-        // Independent floating bob and rotation
-        phoneA.position.y = Math.sin(elapsed * 0.95) * 0.14;
-        phoneA.rotation.y = THREE.MathUtils.damp(
-          phoneA.rotation.y,
-          0.26 + px * 0.18 + Math.sin(elapsed * 0.5) * 0.08,
-          4.0,
-          dt
-        );
-        phoneA.rotation.x = THREE.MathUtils.damp(phoneA.rotation.x, py * 0.08, 4.0, dt);
-
-        phoneB.position.y = Math.cos(elapsed * 0.85 + 0.6) * 0.15;
-        phoneB.rotation.y = THREE.MathUtils.damp(
-          phoneB.rotation.y,
-          -0.26 + px * 0.18 - Math.cos(elapsed * 0.45) * 0.08,
-          4.0,
-          dt
-        );
-        phoneB.rotation.x = THREE.MathUtils.damp(phoneB.rotation.x, py * 0.08, 4.0, dt);
-
+        if (resetAnimRef.current) {
+          camera.position.lerp(DEFAULT_PHONE_CAM, 1 - Math.exp(-6 * dt));
+          controls.target.lerp(DEFAULT_PHONE_TARGET, 1 - Math.exp(-6 * dt));
+          if (camera.position.distanceTo(DEFAULT_PHONE_CAM) < 0.03) {
+            camera.position.copy(DEFAULT_PHONE_CAM);
+            controls.target.copy(DEFAULT_PHONE_TARGET);
+            resetAnimRef.current = false;
+          }
+        }
+        // Gentle independent floating bob while OrbitControls handles full camera interaction
+        phoneA.position.y = Math.sin(elapsed * 0.95) * 0.1;
+        phoneB.position.y = Math.cos(elapsed * 0.85 + 0.6) * 0.11;
+        controls.update();
         renderer.render(scene, camera);
       }
 
@@ -370,6 +412,8 @@ export function StudyZonePhonesCanvas({
 
     return () => {
       stopped = true;
+      controlsRef.current = null;
+      controls.dispose();
       screenCanvasRef.current = null;
       screenTexRef.current = null;
       pacer.dispose();

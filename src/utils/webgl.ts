@@ -1,5 +1,12 @@
 import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+export interface SceneControlState {
+  interactive: boolean;
+  autoRotate: boolean;
+  resetSeq: number;
+}
 
 /**
  * Shared WebGL detection, studio PBR environment setup, procedural textures,
@@ -265,3 +272,46 @@ export function disposeSceneResources(
   envTarget?.dispose();
   renderer.dispose();
 }
+
+export interface OrbitConfig {
+  target?: [number, number, number];
+  minDistance?: number;
+  maxDistance?: number;
+  minPolarAngle?: number;
+  maxPolarAngle?: number;
+  autoRotateSpeed?: number;
+}
+
+export function createSceneOrbitControls(
+  camera: THREE.PerspectiveCamera,
+  domElement: HTMLElement,
+  config: OrbitConfig = {}
+): OrbitControls {
+  const controls = new OrbitControls(camera, domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.enableRotate = true;
+  controls.enableZoom = true;
+  controls.enablePan = true;
+  controls.screenSpacePanning = true;
+  controls.minDistance = config.minDistance ?? 2.8;
+  controls.maxDistance = config.maxDistance ?? 15;
+  controls.minPolarAngle = config.minPolarAngle ?? 0.25;
+  controls.maxPolarAngle = config.maxPolarAngle ?? Math.PI - 0.25;
+  controls.autoRotateSpeed = config.autoRotateSpeed ?? 1.1;
+  controls.mouseButtons = {
+    LEFT: THREE.MOUSE.ROTATE,
+    MIDDLE: THREE.MOUSE.DOLLY,
+    RIGHT: THREE.MOUSE.PAN,
+  };
+  controls.touches = {
+    ONE: THREE.TOUCH.ROTATE,
+    TWO: THREE.TOUCH.DOLLY_PAN,
+  };
+  if (config.target) {
+    controls.target.set(config.target[0], config.target[1], config.target[2]);
+  }
+  controls.update();
+  return controls;
+}
+

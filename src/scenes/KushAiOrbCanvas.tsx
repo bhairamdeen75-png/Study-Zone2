@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { BRAND_ASSETS, assetUrl } from '../data/brand';
 import {
+  SceneControlState,
   attachRoomEnvironment,
   createFramePacer,
+  createSceneOrbitControls,
   createStudioRenderer,
   detectSoftwareGl,
   disposeSceneResources,
@@ -14,16 +16,48 @@ import {
 interface KushAiOrbCanvasProps {
   accentHex: string;
   force2D?: boolean;
+  controlsState?: SceneControlState;
 }
 
 const _accentColor = new THREE.Color('#a855f7');
+const DEFAULT_KUSH_CAM = new THREE.Vector3(0, 0.25, 5.4);
+const DEFAULT_KUSH_TARGET = new THREE.Vector3(0, 0, 0);
 
-export function KushAiOrbCanvas({ accentHex, force2D = false }: KushAiOrbCanvasProps) {
+export function KushAiOrbCanvas({
+  accentHex,
+  force2D = false,
+  controlsState,
+}: KushAiOrbCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const accentRef = useRef(accentHex);
+  const controlsRef = useRef<ReturnType<typeof createSceneOrbitControls> | null>(null);
+  const resetAnimRef = useRef(false);
+  const interactiveRef = useRef(controlsState?.interactive ?? false);
+  const autoRotateRef = useRef(controlsState?.autoRotate ?? false);
   const [fallbackActive, setFallbackActive] = useState(force2D);
 
   accentRef.current = accentHex;
+  interactiveRef.current = controlsState?.interactive ?? false;
+  autoRotateRef.current = controlsState?.autoRotate ?? false;
+
+  useEffect(() => {
+    if (controlsRef.current) {
+      controlsRef.current.autoRotate = autoRotateRef.current;
+      const isFine = window.matchMedia('(pointer: fine)').matches;
+      controlsRef.current.enabled = interactiveRef.current || isFine;
+      if (controlsRef.current.domElement) {
+        controlsRef.current.domElement.style.touchAction = interactiveRef.current
+          ? 'none'
+          : 'pan-y';
+      }
+    }
+  }, [controlsState?.interactive, controlsState?.autoRotate]);
+
+  useEffect(() => {
+    if ((controlsState?.resetSeq ?? 0) > 0) {
+      resetAnimRef.current = true;
+    }
+  }, [controlsState?.resetSeq]);
 
   useEffect(() => {
     const prefersReduced =
@@ -49,7 +83,22 @@ export function KushAiOrbCanvas({ accentHex, force2D = false }: KushAiOrbCanvasP
       0.1,
       40
     );
-    camera.position.set(0, 0.25, 5.4);
+    camera.position.copy(DEFAULT_KUSH_CAM);
+
+    const controls = createSceneOrbitControls(camera, renderer.domElement, {
+      target: [DEFAULT_KUSH_TARGET.x, DEFAULT_KUSH_TARGET.y, DEFAULT_KUSH_TARGET.z],
+      minDistance: 3.1,
+      maxDistance: 11,
+      autoRotateSpeed: 1.0,
+    });
+    const isFine = window.matchMedia('(pointer: fine)').matches;
+    controls.enabled = interactiveRef.current || isFine;
+    controls.autoRotate = autoRotateRef.current;
+    renderer.domElement.style.touchAction = interactiveRef.current ? 'none' : 'pan-y';
+    controls.addEventListener('start', () => {
+      resetAnimRef.current = false;
+    });
+    controlsRef.current = controls;
 
     scene.add(new THREE.HemisphereLight(0xc4b5fd, 0x090d1f, 0.8));
     const key = new THREE.DirectionalLight(0xffffff, 1.5);
@@ -226,6 +275,16 @@ export function KushAiOrbCanvas({ accentHex, force2D = false }: KushAiOrbCanvasP
           );
           panel.lookAt(0, data.yOffset * 0.4, 3.6);
         }
+        if (resetAnimRef.current) {
+          camera.position.lerp(DEFAULT_KUSH_CAM, 1 - Math.exp(-6 * dt));
+          controls.target.lerp(DEFAULT_KUSH_TARGET, 1 - Math.exp(-6 * dt));
+          if (camera.position.distanceTo(DEFAULT_KUSH_CAM) < 0.03) {
+            camera.position.copy(DEFAULT_KUSH_CAM);
+            controls.target.copy(DEFAULT_KUSH_TARGET);
+            resetAnimRef.current = false;
+          }
+        }
+        controls.update();
         renderer.render(scene, camera);
       }
 
@@ -237,6 +296,8 @@ export function KushAiOrbCanvas({ accentHex, force2D = false }: KushAiOrbCanvasP
 
     return () => {
       stopped = true;
+      controlsRef.current = null;
+      controls.dispose();
       pacer.dispose();
       observer.disconnect();
       window.removeEventListener('resize', onResize);

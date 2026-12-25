@@ -17,6 +17,7 @@ import {
 import { COPY, Language } from '../data/translations';
 import { KushAiOrbCanvas } from '../scenes/KushAiOrbCanvas';
 import { AppRoute } from '../utils/universeLogic';
+import { SceneViewport3D } from './SceneViewport3D';
 
 interface KushAiSectionProps {
   language: Language;
@@ -83,8 +84,20 @@ export function KushAiSection({
 
         <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* 3D AI Sphere */}
-          <div className="lg:col-span-5 h-[360px] sm:h-[420px] rounded-2xl border border-white/10 bg-[#060516]/80 relative overflow-hidden">
-            <KushAiOrbCanvas accentHex={activeMode.accentHex} force2D={force2D} />
+          <div className="lg:col-span-5">
+            <SceneViewport3D
+              title="Kush AI"
+              className="h-[360px] sm:h-[420px] bg-[#060516]/80"
+              force2D={force2D}
+            >
+              {(controlsState) => (
+                <KushAiOrbCanvas
+                  accentHex={activeMode.accentHex}
+                  force2D={force2D}
+                  controlsState={controlsState}
+                />
+              )}
+            </SceneViewport3D>
           </div>
 
           {/* Interactive Product Preview Panel */}

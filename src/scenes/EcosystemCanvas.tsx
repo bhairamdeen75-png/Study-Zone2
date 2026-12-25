@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { ECOSYSTEM_NODES, EcosystemNode, assetUrl } from '../data/brand';
 import {
+  SceneControlState,
   attachRoomEnvironment,
   createFramePacer,
+  createSceneOrbitControls,
   createStudioRenderer,
   detectSoftwareGl,
   disposeSceneResources,
@@ -15,6 +17,7 @@ interface EcosystemCanvasProps {
   activeNodeId: EcosystemNode['id'];
   onSelectNode: (id: EcosystemNode['id']) => void;
   force2D?: boolean;
+  controlsState?: SceneControlState;
 }
 
 const NODE_POSITIONS: Record<EcosystemNode['id'], [number, number, number]> = {
@@ -34,14 +37,44 @@ export function EcosystemCanvas({
   activeNodeId,
   onSelectNode,
   force2D = false,
+  controlsState,
 }: EcosystemCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const activeIdRef = useRef<EcosystemNode['id']>(activeNodeId);
   const onSelectRef = useRef(onSelectNode);
+  const controlsRef = useRef<ReturnType<typeof createSceneOrbitControls> | null>(null);
+  const followFocusRef = useRef(true);
+  const interactiveRef = useRef(controlsState?.interactive ?? false);
+  const autoRotateRef = useRef(controlsState?.autoRotate ?? false);
   const [fallbackActive, setFallbackActive] = useState(force2D);
 
   activeIdRef.current = activeNodeId;
   onSelectRef.current = onSelectNode;
+  interactiveRef.current = controlsState?.interactive ?? false;
+  autoRotateRef.current = controlsState?.autoRotate ?? false;
+
+  useEffect(() => {
+    followFocusRef.current = true;
+  }, [activeNodeId]);
+
+  useEffect(() => {
+    if (controlsRef.current) {
+      controlsRef.current.autoRotate = autoRotateRef.current;
+      const isFine = window.matchMedia('(pointer: fine)').matches;
+      controlsRef.current.enabled = interactiveRef.current || isFine;
+      if (controlsRef.current.domElement) {
+        controlsRef.current.domElement.style.touchAction = interactiveRef.current
+          ? 'none'
+          : 'pan-y';
+      }
+    }
+  }, [controlsState?.interactive, controlsState?.autoRotate]);
+
+  useEffect(() => {
+    if ((controlsState?.resetSeq ?? 0) > 0) {
+      followFocusRef.current = true;
+    }
+  }, [controlsState?.resetSeq]);
 
   useEffect(() => {
     const prefersReduced =
@@ -70,7 +103,21 @@ export function EcosystemCanvas({
       50
     );
     camera.position.set(0, 0.9, 9.4);
-    camera.lookAt(0, 0.75, 0);
+
+    const controls = createSceneOrbitControls(camera, renderer.domElement, {
+      target: [0, 0.72, 0],
+      minDistance: 4.2,
+      maxDistance: 16,
+      autoRotateSpeed: 0.7,
+    });
+    const isFine = window.matchMedia('(pointer: fine)').matches;
+    controls.enabled = interactiveRef.current || isFine;
+    controls.autoRotate = autoRotateRef.current;
+    renderer.domElement.style.touchAction = interactiveRef.current ? 'none' : 'pan-y';
+    controls.addEventListener('start', () => {
+      followFocusRef.current = false;
+    });
+    controlsRef.current = controls;
 
     scene.add(new THREE.HemisphereLight(0x93c5fd, 0x0f172a, 0.78));
     const key = new THREE.DirectionalLight(0xfff1dc, 1.85);
@@ -295,19 +342,24 @@ export function EcosystemCanvas({
           }
         }
 
-        _lookTarget.set(
-          focusPos[0] * 0.48,
-          activeId === 'teamvb' ? 0.72 : focusPos[1] * 0.85,
-          focusPos[2] * 0.4
-        );
-        _camTarget.set(
-          focusPos[0] * 0.55,
-          activeId === 'teamvb' ? 0.9 : focusPos[1] * 0.85 + 0.18,
-          activeId === 'teamvb' ? 9.4 : 6.8
-        );
-
-        camera.position.lerp(_camTarget, 1 - Math.exp(-3.4 * dt));
-        camera.lookAt(_lookTarget);
+        if (followFocusRef.current) {
+          _lookTarget.set(
+            focusPos[0] * 0.48,
+            activeId === 'teamvb' ? 0.72 : focusPos[1] * 0.85,
+            focusPos[2] * 0.4
+          );
+          _camTarget.set(
+            focusPos[0] * 0.55,
+            activeId === 'teamvb' ? 0.9 : focusPos[1] * 0.85 + 0.18,
+            activeId === 'teamvb' ? 9.4 : 6.8
+          );
+          camera.position.lerp(_camTarget, 1 - Math.exp(-3.4 * dt));
+          controls.target.lerp(_lookTarget, 1 - Math.exp(-3.4 * dt));
+          if (camera.position.distanceTo(_camTarget) < 0.04) {
+            followFocusRef.current = false;
+          }
+        }
+        controls.update();
         stars.rotation.y += dt * 0.025;
 
         for (let i = 0; i < conduitPulses.length; i++) {
@@ -330,6 +382,8 @@ export function EcosystemCanvas({
 
     return () => {
       stopped = true;
+      controlsRef.current = null;
+      controls.dispose();
       pacer.dispose();
       observer.disconnect();
       renderer.domElement.removeEventListener('pointerdown', onClick);

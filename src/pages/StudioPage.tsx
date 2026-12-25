@@ -5,6 +5,7 @@ import { STUDIO_FULL_AREAS } from '../data/expandedContent';
 import { Language } from '../data/translations';
 import { StudioLabCanvas } from '../scenes/StudioLabCanvas';
 import { EcosystemSection } from '../components/EcosystemSection';
+import { SceneViewport3D } from '../components/SceneViewport3D';
 import { AppRoute } from '../utils/universeLogic';
 
 interface StudioPageProps {
@@ -57,9 +58,19 @@ export function StudioPage({ language, force2D, onNavigate }: StudioPageProps) {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="h-[380px] sm:h-[440px] rounded-2xl border border-white/10 bg-[#08061a]/80 overflow-hidden">
-              <StudioLabCanvas activeAccentHex={activeArea.accentHex} force2D={force2D} />
-            </div>
+            <SceneViewport3D
+              title="Kush AI Studio Lab"
+              className="h-[380px] sm:h-[440px] bg-[#08061a]/80"
+              force2D={force2D}
+            >
+              {(controlsState) => (
+                <StudioLabCanvas
+                  activeAccentHex={activeArea.accentHex}
+                  force2D={force2D}
+                  controlsState={controlsState}
+                />
+              )}
+            </SceneViewport3D>
             <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
               <span>
                 Active focus: <strong className="text-white">{activeArea.title}</strong> ({language === 'hi' ? activeArea.statusHi : activeArea.statusEn})

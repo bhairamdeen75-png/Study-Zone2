@@ -6,9 +6,11 @@ import {
   STUDY_ZONE_FULL_FEATURES,
 } from '../data/expandedContent';
 import { Language } from '../data/translations';
+import { BooksStore3DCanvas } from '../scenes/BooksStore3DCanvas';
 import { StudyZonePhonesCanvas } from '../scenes/StudyZonePhonesCanvas';
 import { AppRoute } from '../utils/universeLogic';
 import { DownloadBand } from '../components/DownloadBand';
+import { SceneViewport3D } from '../components/SceneViewport3D';
 
 interface StudyZonePageProps {
   language: Language;
@@ -104,9 +106,19 @@ export function StudyZonePage({
           </div>
 
           <div className="lg:col-span-7">
-            <div className="h-[420px] sm:h-[470px] rounded-2xl border border-white/10 bg-[#050918]/80 overflow-hidden relative">
-              <StudyZonePhonesCanvas activeScreen={phoneBMode} force2D={force2D} />
-            </div>
+            <SceneViewport3D
+              title="Study Zone Phones"
+              className="h-[420px] sm:h-[470px] bg-[#050918]/80"
+              force2D={force2D}
+            >
+              {(controlsState) => (
+                <StudyZonePhonesCanvas
+                  activeScreen={phoneBMode}
+                  force2D={force2D}
+                  controlsState={controlsState}
+                />
+              )}
+            </SceneViewport3D>
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
               <p className="text-xs text-slate-400">
                 Phone A: real Study Zone Home screenshot · Phone B: interactive module preview
@@ -164,7 +176,19 @@ export function StudyZonePage({
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="mt-8">
+            <SceneViewport3D
+              title="Books Store 3D"
+              className="h-[340px] sm:h-[400px] bg-[#040817]/90"
+              force2D={force2D}
+            >
+              {(controlsState) => (
+                <BooksStore3DCanvas force2D={force2D} controlsState={controlsState} />
+              )}
+            </SceneViewport3D>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {BOOKS_STORE_HIGHLIGHTS.map((item, idx) => (
               <div
                 key={item.titleEn}

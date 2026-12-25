@@ -4,6 +4,7 @@ import { BRAND_ASSETS, STUDIO_AREAS, assetUrl } from '../data/brand';
 import { COPY, Language } from '../data/translations';
 import { StudioLabCanvas } from '../scenes/StudioLabCanvas';
 import { AppRoute } from '../utils/universeLogic';
+import { SceneViewport3D } from './SceneViewport3D';
 
 interface StudioSectionProps {
   language: Language;
@@ -74,8 +75,16 @@ export function StudioSection({
             )}
           </div>
 
-          <div className="lg:col-span-6 h-[340px] sm:h-[400px] rounded-2xl border border-white/10 bg-[#08061a]/80 overflow-hidden">
-            <StudioLabCanvas force2D={force2D} />
+          <div className="lg:col-span-6">
+            <SceneViewport3D
+              title="Kush AI Studio"
+              className="h-[340px] sm:h-[400px] bg-[#08061a]/80"
+              force2D={force2D}
+            >
+              {(controlsState) => (
+                <StudioLabCanvas force2D={force2D} controlsState={controlsState} />
+              )}
+            </SceneViewport3D>
           </div>
         </div>
 

@@ -4,6 +4,7 @@ import { ECOSYSTEM_NODES, EcosystemNode, assetUrl } from '../data/brand';
 import { COPY, Language } from '../data/translations';
 import { EcosystemCanvas } from '../scenes/EcosystemCanvas';
 import { AppRoute } from '../utils/universeLogic';
+import { SceneViewport3D } from './SceneViewport3D';
 
 interface EcosystemSectionProps {
   language: Language;
@@ -66,15 +67,22 @@ export function EcosystemSection({
         </div>
 
         <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <div className="lg:col-span-8 h-[360px] sm:h-[440px] rounded-2xl border border-white/10 bg-[#050916]/85 overflow-hidden relative">
-            <EcosystemCanvas
-              activeNodeId={activeId}
-              onSelectNode={setActiveId}
+          <div className="lg:col-span-8">
+            <SceneViewport3D
+              title="TEAMVB Ecosystem"
+              className="h-[360px] sm:h-[440px] bg-[#050916]/85"
+              hint={t.hint}
               force2D={force2D}
-            />
-            <p className="pointer-events-none absolute bottom-3 left-4 text-xs text-slate-400">
-              {t.hint}
-            </p>
+            >
+              {(controlsState) => (
+                <EcosystemCanvas
+                  activeNodeId={activeId}
+                  onSelectNode={setActiveId}
+                  force2D={force2D}
+                  controlsState={controlsState}
+                />
+              )}
+            </SceneViewport3D>
           </div>
 
           <div className="lg:col-span-4 rounded-2xl panel-surface p-7 flex flex-col justify-between">

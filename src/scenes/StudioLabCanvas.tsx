@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { BRAND_ASSETS, assetUrl } from '../data/brand';
 import {
+  SceneControlState,
   attachRoomEnvironment,
   createFramePacer,
   createRoundedRectShape,
+  createSceneOrbitControls,
   createStudioRenderer,
   detectSoftwareGl,
   disposeSceneResources,
@@ -15,19 +17,48 @@ import {
 interface StudioLabCanvasProps {
   activeAccentHex?: string;
   force2D?: boolean;
+  controlsState?: SceneControlState;
 }
 
 const _studioTargetColor = new THREE.Color('#d946ef');
+const DEFAULT_STUDIO_CAM = new THREE.Vector3(0.3, 0.35, 6.2);
+const DEFAULT_STUDIO_TARGET = new THREE.Vector3(0, 0, 0);
 
 export function StudioLabCanvas({
   activeAccentHex = '#d946ef',
   force2D = false,
+  controlsState,
 }: StudioLabCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const accentRef = useRef(activeAccentHex);
+  const controlsRef = useRef<ReturnType<typeof createSceneOrbitControls> | null>(null);
+  const resetAnimRef = useRef(false);
+  const interactiveRef = useRef(controlsState?.interactive ?? false);
+  const autoRotateRef = useRef(controlsState?.autoRotate ?? false);
   const [fallbackActive, setFallbackActive] = useState(force2D);
 
   accentRef.current = activeAccentHex;
+  interactiveRef.current = controlsState?.interactive ?? false;
+  autoRotateRef.current = controlsState?.autoRotate ?? false;
+
+  useEffect(() => {
+    if (controlsRef.current) {
+      controlsRef.current.autoRotate = autoRotateRef.current;
+      const isFine = window.matchMedia('(pointer: fine)').matches;
+      controlsRef.current.enabled = interactiveRef.current || isFine;
+      if (controlsRef.current.domElement) {
+        controlsRef.current.domElement.style.touchAction = interactiveRef.current
+          ? 'none'
+          : 'pan-y';
+      }
+    }
+  }, [controlsState?.interactive, controlsState?.autoRotate]);
+
+  useEffect(() => {
+    if ((controlsState?.resetSeq ?? 0) > 0) {
+      resetAnimRef.current = true;
+    }
+  }, [controlsState?.resetSeq]);
 
   useEffect(() => {
     const prefersReduced =
@@ -53,7 +84,22 @@ export function StudioLabCanvas({
       0.1,
       40
     );
-    camera.position.set(0.3, 0.35, 6.2);
+    camera.position.copy(DEFAULT_STUDIO_CAM);
+
+    const controls = createSceneOrbitControls(camera, renderer.domElement, {
+      target: [DEFAULT_STUDIO_TARGET.x, DEFAULT_STUDIO_TARGET.y, DEFAULT_STUDIO_TARGET.z],
+      minDistance: 3.4,
+      maxDistance: 12,
+      autoRotateSpeed: 0.9,
+    });
+    const isFine = window.matchMedia('(pointer: fine)').matches;
+    controls.enabled = interactiveRef.current || isFine;
+    controls.autoRotate = autoRotateRef.current;
+    renderer.domElement.style.touchAction = interactiveRef.current ? 'none' : 'pan-y';
+    controls.addEventListener('start', () => {
+      resetAnimRef.current = false;
+    });
+    controlsRef.current = controls;
 
     scene.add(new THREE.HemisphereLight(0xf5d0fe, 0x090d1f, 0.78));
     const key = new THREE.DirectionalLight(0xfff1dc, 1.75);
@@ -211,6 +257,16 @@ export function StudioLabCanvas({
         gem.position.y = -0.82 + Math.cos(elapsed * 1.4) * 0.12;
         panelLeft.position.y = -0.25 + Math.sin(elapsed * 1.05 + 1) * 0.08;
         barGroup.position.y = -0.2 + Math.sin(elapsed * 1.05 + 1) * 0.08;
+        if (resetAnimRef.current) {
+          camera.position.lerp(DEFAULT_STUDIO_CAM, 1 - Math.exp(-6 * dt));
+          controls.target.lerp(DEFAULT_STUDIO_TARGET, 1 - Math.exp(-6 * dt));
+          if (camera.position.distanceTo(DEFAULT_STUDIO_CAM) < 0.03) {
+            camera.position.copy(DEFAULT_STUDIO_CAM);
+            controls.target.copy(DEFAULT_STUDIO_TARGET);
+            resetAnimRef.current = false;
+          }
+        }
+        controls.update();
         renderer.render(scene, camera);
       }
 
@@ -222,6 +278,8 @@ export function StudioLabCanvas({
 
     return () => {
       stopped = true;
+      controlsRef.current = null;
+      controls.dispose();
       pacer.dispose();
       observer.disconnect();
       window.removeEventListener('resize', onResize);
