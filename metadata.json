@@ -1,0 +1,6 @@
+{
+  "name": "TEAMVB Digital Universe",
+  "description": "Explore the TEAMVB ecosystem — Study Zone Android app, Kush AI assistant, and Kush AI Studio creative workspace in an interactive 3D web universe.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

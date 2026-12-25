@@ -1,0 +1,270 @@
+import { useEffect, useRef, useState } from 'react';
+import * as THREE from 'three';
+import { BRAND_ASSETS, assetUrl } from '../data/brand';
+import {
+  attachRoomEnvironment,
+  createFramePacer,
+  createStudioRenderer,
+  detectSoftwareGl,
+  disposeSceneResources,
+  isWebGLAvailable,
+  loadSafeTexture,
+} from '../utils/webgl';
+
+interface KushAiOrbCanvasProps {
+  accentHex: string;
+  force2D?: boolean;
+}
+
+const _accentColor = new THREE.Color('#a855f7');
+
+export function KushAiOrbCanvas({ accentHex, force2D = false }: KushAiOrbCanvasProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const accentRef = useRef(accentHex);
+  const [fallbackActive, setFallbackActive] = useState(force2D);
+
+  accentRef.current = accentHex;
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (force2D || !isWebGLAvailable() || prefersReduced) {
+      setFallbackActive(true);
+      return;
+    }
+    setFallbackActive(false);
+
+    const container = containerRef.current;
+    if (!container) return;
+
+    const isSoftwareGl = detectSoftwareGl();
+    const renderer = createStudioRenderer(container, isSoftwareGl, true);
+    const scene = new THREE.Scene();
+    const envTarget = attachRoomEnvironment(scene, renderer);
+
+    const camera = new THREE.PerspectiveCamera(
+      40,
+      Math.max(container.clientWidth, 1) / Math.max(container.clientHeight, 1),
+      0.1,
+      40
+    );
+    camera.position.set(0, 0.25, 5.4);
+
+    scene.add(new THREE.HemisphereLight(0xc4b5fd, 0x090d1f, 0.8));
+    const key = new THREE.DirectionalLight(0xffffff, 1.5);
+    key.position.set(3, 5, 4);
+    scene.add(key);
+    const coreLight = new THREE.PointLight(0xa855f7, 16, 15);
+    coreLight.position.set(0, 0, 1.5);
+    scene.add(coreLight);
+
+    const coreGroup = new THREE.Group();
+    scene.add(coreGroup);
+
+    // Outer translucent crystal lattice
+    const shellMat = new THREE.MeshPhysicalMaterial({
+      color: 0x3b0764,
+      metalness: 0.2,
+      roughness: 0.14,
+      clearcoat: 1.0,
+      transparent: true,
+      opacity: 0.34,
+      depthWrite: false,
+    });
+    const outerShell = new THREE.Mesh(new THREE.IcosahedronGeometry(1.52, 2), shellMat);
+    outerShell.renderOrder = 2;
+    coreGroup.add(outerShell);
+
+    const wireMat = new THREE.MeshBasicMaterial({
+      color: 0xa855f7,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.42,
+    });
+    const lattice = new THREE.Mesh(new THREE.IcosahedronGeometry(1.56, 1), wireMat);
+    coreGroup.add(lattice);
+
+    // 3 orbiting data rings
+    const ringMatA = new THREE.MeshStandardMaterial({
+      color: 0xc084fc,
+      emissive: 0xa855f7,
+      emissiveIntensity: 0.9,
+      metalness: 0.7,
+      roughness: 0.2,
+    });
+    const ringA = new THREE.Mesh(new THREE.TorusGeometry(2.02, 0.025, 12, 72), ringMatA);
+    ringA.rotation.x = Math.PI * 0.42;
+    coreGroup.add(ringA);
+
+    const ringB = new THREE.Mesh(
+      new THREE.TorusGeometry(2.26, 0.018, 12, 72),
+      new THREE.MeshStandardMaterial({
+        color: 0x22d3ee,
+        emissive: 0x06b6d4,
+        emissiveIntensity: 0.85,
+        metalness: 0.7,
+        roughness: 0.25,
+      })
+    );
+    ringB.rotation.set(Math.PI * 0.25, Math.PI * 0.35, 0);
+    coreGroup.add(ringB);
+
+    // Central Kush AI official logo disc
+    const logoTex = loadSafeTexture(assetUrl(BRAND_ASSETS.kushAiLogo), renderer);
+    const discBacking = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.88, 0.88, 0.14, 32),
+      new THREE.MeshPhysicalMaterial({ color: 0x1e1b4b, metalness: 0.88, roughness: 0.22 })
+    );
+    discBacking.rotation.x = Math.PI / 2;
+    coreGroup.add(discBacking);
+
+    const logoFace = new THREE.Mesh(
+      new THREE.CircleGeometry(0.82, 32),
+      new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        map: logoTex,
+        emissive: 0xffffff,
+        emissiveMap: logoTex,
+        emissiveIntensity: 0.26,
+        roughness: 0.2,
+      })
+    );
+    logoFace.position.z = 0.08;
+    coreGroup.add(logoFace);
+
+    // Orbiting neural data motes
+    const count = 48;
+    const motes = new THREE.InstancedMesh(
+      new THREE.OctahedronGeometry(0.055, 0),
+      new THREE.MeshStandardMaterial({ color: 0xe879f9, emissive: 0xc084fc, emissiveIntensity: 0.9 }),
+      count
+    );
+    const dummy = new THREE.Object3D();
+    for (let i = 0; i < count; i++) {
+      const a = (i / count) * Math.PI * 2;
+      const r = 1.9 + (i % 4) * 0.25;
+      dummy.position.set(Math.cos(a) * r, Math.sin(a * 1.7) * 0.95, Math.sin(a) * r * 0.65);
+      dummy.scale.setScalar(0.55 + (i % 3) * 0.35);
+      dummy.updateMatrix();
+      motes.setMatrixAt(i, dummy.matrix);
+    }
+    motes.instanceMatrix.needsUpdate = true;
+    motes.computeBoundingSphere();
+    coreGroup.add(motes);
+
+    // Floating holographic chat / info panels orbiting the sphere
+    const holoPanels: THREE.Mesh[] = [];
+    const panelGeo = new THREE.BoxGeometry(0.68, 0.34, 0.025);
+    for (let i = 0; i < 3; i++) {
+      const mat = new THREE.MeshStandardMaterial({
+        color: i === 0 ? 0x06b6d4 : i === 1 ? 0xa855f7 : 0xec4899,
+        emissive: i === 0 ? 0x0891b2 : i === 1 ? 0x7c3aed : 0xbe185d,
+        emissiveIntensity: 0.55,
+        transparent: true,
+        opacity: 0.58,
+        roughness: 0.18,
+        metalness: 0.5,
+      });
+      const panel = new THREE.Mesh(panelGeo, mat);
+      const angle = (i / 3) * Math.PI * 2;
+      panel.position.set(Math.cos(angle) * 2.35, Math.sin(angle * 2) * 0.6, Math.sin(angle) * 1.15);
+      panel.userData = { angle, radius: 2.35, yOffset: (i - 1) * 0.45 };
+      holoPanels.push(panel);
+      coreGroup.add(panel);
+    }
+
+    const onResize = () => {
+      if (!container) return;
+      camera.aspect = Math.max(container.clientWidth, 1) / Math.max(container.clientHeight, 1);
+      camera.updateProjectionMatrix();
+      renderer.setSize(Math.max(container.clientWidth, 1), Math.max(container.clientHeight, 1));
+    };
+
+    let isVisible = true;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? true;
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(container);
+    window.addEventListener('resize', onResize, { passive: true });
+
+    const pacer = createFramePacer(renderer, isSoftwareGl);
+    let lastTime = performance.now();
+    let elapsed = 0;
+    let stopped = false;
+
+    const tick = () => {
+      if (stopped) return;
+      const now = performance.now();
+      const dt = Math.min((now - lastTime) / 1000, 0.1);
+      lastTime = now;
+
+      if (isVisible && !document.hidden) {
+        elapsed += dt;
+        _accentColor.set(accentRef.current);
+        coreLight.color.lerp(_accentColor, 1 - Math.exp(-4 * dt));
+        ringMatA.emissive.lerp(_accentColor, 1 - Math.exp(-4 * dt));
+        wireMat.color.lerp(_accentColor, 1 - Math.exp(-4 * dt));
+
+        lattice.rotation.y += dt * 0.25;
+        lattice.rotation.x += dt * 0.11;
+        ringA.rotation.z += dt * 0.35;
+        ringB.rotation.z -= dt * 0.26;
+        motes.rotation.y -= dt * 0.22;
+        coreGroup.position.y = Math.sin(elapsed * 1.1) * 0.12;
+        for (let i = 0; i < holoPanels.length; i++) {
+          const panel = holoPanels[i];
+          const data = panel.userData as { angle: number; radius: number; yOffset: number };
+          const theta = data.angle + elapsed * 0.28;
+          panel.position.set(
+            Math.cos(theta) * data.radius,
+            data.yOffset + Math.sin(elapsed * 1.2 + i * 2.1) * 0.14,
+            Math.sin(theta) * 1.2
+          );
+          panel.lookAt(0, data.yOffset * 0.4, 3.6);
+        }
+        renderer.render(scene, camera);
+      }
+
+      pacer.scheduleNext(tick);
+    };
+
+    renderer.render(scene, camera);
+    pacer.scheduleNext(tick);
+
+    return () => {
+      stopped = true;
+      pacer.dispose();
+      observer.disconnect();
+      window.removeEventListener('resize', onResize);
+      disposeSceneResources(scene, renderer, envTarget);
+    };
+  }, [force2D]);
+
+  if (fallbackActive) {
+    return (
+      <div className="w-full h-full flex items-center justify-center p-6">
+        <div className="relative flex items-center justify-center w-56 h-56 rounded-full border border-violet-400/35 bg-gradient-to-br from-violet-950/60 to-indigo-950/30 animate-orbit-float">
+          <img
+            src={assetUrl(BRAND_ASSETS.kushAiLogo)}
+            alt="Kush AI"
+            className="w-28 h-28 rounded-3xl object-cover shadow-2xl"
+            referrerPolicy="no-referrer"
+          />
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      ref={containerRef}
+      data-testid="kush-ai-3d-canvas"
+      className="w-full h-full"
+      aria-label="3D Kush AI neural sphere"
+    />
+  );
+}

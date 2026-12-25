@@ -1,0 +1,19 @@
+{
+  "name": "TEAMVB Digital Universe — Study Zone",
+  "short_name": "Study Zone",
+  "description": "India ka Trusted Study Companion. Explore Study Zone, Kush AI, and Kush AI Studio by TEAMVB.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#040712",
+  "theme_color": "#06b6d4",
+  "icons": [
+    {
+      "src": "./assets/aistudio/favicon_7a9d4f19.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
