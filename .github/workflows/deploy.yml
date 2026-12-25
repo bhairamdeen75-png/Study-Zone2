@@ -21,14 +21,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Verify project manifest and lockfile
+      - name: Verify project manifest and npm lockfile
         run: |
           if [ ! -f package.json ]; then
             echo "::error::package.json not found in repository root."
             exit 1
           fi
-          if [ ! -f bun.lock ]; then
-            echo "::error::bun.lock not found in repository root. Commit bun.lock so reproducible installs can run."
+          if [ ! -f package-lock.json ]; then
+            echo "::error::package-lock.json not found in repository root."
             exit 1
           fi
 
@@ -36,42 +36,48 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
-      - name: Setup Bun
-        uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: latest
-
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
 
-      - name: Install dependencies (frozen lockfile)
-        run: bun install --frozen-lockfile
+      - name: Install dependencies cleanly
+        run: npm ci
 
       - name: Type-check TypeScript
-        run: bun run lint
+        run: npm run lint
 
       - name: Run unit tests
-        run: bunx tsx --test src/utils/universeLogic.test.ts
+        run: npx tsx --test src/utils/universeLogic.test.ts
 
-      - name: Build production bundle for GitHub Pages
+      - name: Build production bundle for /Study-Zone2-/
         env:
-          VITE_BASE_PATH: ${{ steps.pages.outputs.base_path }}/
-        run: bun run build
+          VITE_BASE_PATH: /Study-Zone2-/
+        run: npm run build
 
-      - name: Validate build output directory
+      - name: Validate production artifact
         run: |
           if [ ! -f dist/index.html ]; then
-            echo "::error::dist/index.html is missing after build."
+            echo "::error::dist/index.html is missing at artifact root."
             exit 1
           fi
-          if [ ! -d dist/assets ]; then
-            echo "::error::dist/assets directory is missing after build."
+          if grep -q "/src/main.tsx" dist/index.html; then
+            echo "::error::dist/index.html still references raw /src/main.tsx instead of compiled bundle."
             exit 1
           fi
+          if ! grep -q "/Study-Zone2-/assets/" dist/index.html; then
+            echo "::error::dist/index.html is missing /Study-Zone2-/assets/ base path."
+            exit 1
+          fi
+          if [ ! -d dist/assets/aistudio ]; then
+            echo "::error::dist/assets/aistudio is missing."
+            exit 1
+          fi
+          touch dist/.nojekyll
           ls -la dist
-          ls -la dist/assets/aistudio || true
+          ls -la dist/assets/aistudio
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
