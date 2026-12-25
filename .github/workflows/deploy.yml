@@ -52,12 +52,31 @@ jobs:
       - name: Run unit tests
         run: npx tsx --test src/utils/universeLogic.test.ts
 
-      - name: Build production bundle for /Study-Zone2-/
+      - name: Resolve dynamic GitHub Pages base path
+        id: base
         env:
-          VITE_BASE_PATH: /Study-Zone2-/
+          PAGES_BASE: ${{ steps.pages.outputs.base_path }}
+          REPO_NAME: ${{ github.event.repository.name }}
+        run: |
+          if [ -n "$PAGES_BASE" ]; then
+            RAW="$PAGES_BASE"
+          else
+            RAW="/$REPO_NAME"
+          fi
+          # Ensure single leading and trailing slash (e.g. /Study-Zone2/)
+          CLEAN="${RAW%/}/"
+          CLEAN="/${CLEAN#/}"
+          echo "Resolved VITE_BASE_PATH=$CLEAN"
+          echo "path=$CLEAN" >> "$GITHUB_OUTPUT"
+
+      - name: Build production bundle for GitHub Pages
+        env:
+          VITE_BASE_PATH: ${{ steps.base.outputs.path }}
         run: npm run build
 
       - name: Validate production artifact
+        env:
+          EXPECTED_BASE: ${{ steps.base.outputs.path }}
         run: |
           if [ ! -f dist/index.html ]; then
             echo "::error::dist/index.html is missing at artifact root."
@@ -67,8 +86,9 @@ jobs:
             echo "::error::dist/index.html still references raw /src/main.tsx instead of compiled bundle."
             exit 1
           fi
-          if ! grep -q "/Study-Zone2-/assets/" dist/index.html; then
-            echo "::error::dist/index.html is missing /Study-Zone2-/assets/ base path."
+          if ! grep -q "${EXPECTED_BASE}assets/" dist/index.html; then
+            echo "::error::dist/index.html does not contain expected asset prefix ${EXPECTED_BASE}assets/."
+            cat dist/index.html
             exit 1
           fi
           if [ ! -d dist/assets/aistudio ]; then
