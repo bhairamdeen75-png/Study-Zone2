@@ -23,7 +23,7 @@ export const BRAND_ASSETS = {
 export const OFFICIAL_LINKS = {
   apkRelease: 'https://github.com/bhairamdeen75-png/studyzone-releases/releases/latest',
   githubRepo: 'https://github.com/bhairamdeen75-png/Study-Zone',
-  liveSite: 'https://YOUR-VERCEL-DOMAIN.vercel.app/',
+  liveSite: 'https://teamvbstudyzone.vercel.app/',
   supportEmail: 'teamvb27@gmail.com',
   telegramSupport: 'https://t.me/bkstudyzone',
   telegramChannel: 'https://t.me/theteamvb',

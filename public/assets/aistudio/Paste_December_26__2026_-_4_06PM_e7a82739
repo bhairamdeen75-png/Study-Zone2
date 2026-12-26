@@ -1,0 +1,1364 @@
+PRIVACY POLICY
+
+TEAMVB – Study Zone, Kush AI, Kush AI Studio and Related Digital Services
+
+Effective Date: 26 December 2026
+Last Updated: 26 December 2026
+Policy Version: 1.0
+
+Website: https://teamvbstudyzone.vercel.app/
+Support Email: teamvb27@gmail.com
+Primary Brand: TEAMVB
+Application: Study Zone – Your Smart Study Companion
+
+---
+
+1. INTRODUCTION
+
+Welcome to TEAMVB.
+
+TEAMVB is the development identity behind Study Zone and its related educational, artificial intelligence, creative and digital services. Our objective is to make learning resources, AI-assisted educational tools and useful digital experiences accessible through a unified ecosystem.
+
+This Privacy Policy explains how information may be accessed, collected, received, stored, processed, used, disclosed, transferred and deleted when people visit our websites, download or use the Study Zone Android application, communicate through our support channels, use Kush AI, explore Kush AI Studio or interact with other TEAMVB services.
+
+We believe that privacy should be understandable, transparent and considered throughout the development of digital products. Users should be able to understand what information is required to use a feature, why that information is needed, how it may be processed, which third parties may receive it and what choices are available.
+
+Our services may include account registration, educational content, AI-assisted conversations, image and document inputs, community communication, study planning, advertisements, referrals, downloads and other interactive tools. Different services may process different categories of information. A user who visits our website without signing in may have a different data experience from a person who registers an account and uses the application.
+
+This Policy is intended to describe the privacy practices associated with the TEAMVB ecosystem as accurately as possible. It should be read together with any separate notices, permission explanations, consent screens, application settings and third-party provider policies shown when a particular feature is used.
+
+This document does not mean that every feature described is available in every version of every service. Some functionality may be introduced gradually, changed, restricted or discontinued. Where a feature is not available, the corresponding processing should not take place merely because it is described as a future possibility.
+
+Privacy practices also depend on the actual technical configuration of the released application. If a provider, SDK, analytics service, hosting service or AI model is added or removed, this Policy and the relevant disclosures must be reviewed and updated.
+
+By accessing or using a TEAMVB service, you acknowledge that you have had an opportunity to read this Policy. Where applicable law requires consent, the appropriate consent must be obtained through the relevant consent mechanism. Simply visiting a website or installing an application does not replace a consent requirement imposed by law.
+
+Our guiding principle is simple: collect only information that is reasonably necessary for a disclosed purpose, explain the role of service providers, protect information through reasonable safeguards and provide appropriate ways to contact us about privacy questions.
+
+2. ABOUT TEAMVB
+
+TEAMVB is the brand and development identity associated with Study Zone and related products.
+
+The TEAMVB ecosystem may include:
+
+- Study Zone, an Android application for learning and study productivity.
+- Kush AI, an AI-assisted learning and question-answering experience.
+- Kush AI Studio, a creative workspace intended to support visual and educational creation.
+- TEAMVB websites and public product information pages.
+- Related documentation, support channels and community resources.
+
+TEAMVB aims to develop products that bring learning, productivity and creative tools together. The services may evolve over time, and additional features may become available through application updates or website releases.
+
+TEAMVB should not be interpreted as a representation that a particular registered company, incorporated entity, office or legal structure exists unless such details are separately and accurately disclosed.
+
+The legal person or entity responsible for operating the services must be identified in the final published policy before it is treated as a complete legal notice.
+
+Legal operator name: [INSERT THE ACTUAL LEGAL NAME OF THE PERSON OR ENTITY OPERATING THE SERVICES]
+
+Registered or business address: [INSERT A VALID BUSINESS OR CONTACT ADDRESS, WHERE REQUIRED]
+
+Privacy contact: teamvb27@gmail.com
+
+The public brand name and the legal identity of the operator may be different. Where applicable law requires the legal identity of the data controller or responsible organisation, that information should be supplied accurately.
+
+3. SERVICES COVERED BY THIS POLICY
+
+This Policy applies to the following services where they are operated by TEAMVB or provided on its behalf.
+
+3.1 Study Zone Android Application
+
+Study Zone is an Android application designed as a student learning and productivity companion.
+
+Depending on the installed version and enabled features, the application may offer educational resources, PDF reading, video learning links, test resources, account management, AI assistance, community communication, a focus timer, study planning, referrals, points, downloads and settings.
+
+3.2 Kush AI
+
+Kush AI is an AI-assisted feature intended to help users ask questions, understand concepts, explore explanations and work with supported text, images, diagrams or documents.
+
+AI services may rely on third-party model or search providers. The provider used may depend on the feature, the available technical configuration and service availability.
+
+3.3 Kush AI Studio
+
+Kush AI Studio is a creative workspace associated with the Study Zone ecosystem.
+
+Depending on the publicly released version, it may provide tools for AI-assisted image creation, vector-style design, educational diagrams, mind maps, slides, documents, image editing, 3D experiments or project organisation.
+
+Only tools that are actually enabled in a particular release should process user information.
+
+3.4 TEAMVB Websites
+
+This Policy also covers the websites used to explain, promote, support or distribute information about TEAMVB products, including:
+
+https://teamvbstudyzone.vercel.app/
+
+It may also cover other official TEAMVB web properties that link to this Policy.
+
+3.5 Support and Communication Channels
+
+This Policy applies when users contact TEAMVB through the support email, website contact forms, Telegram support channels or other official communication methods under TEAMVB's control.
+
+External platforms have their own independent privacy policies.
+
+4. PRIVACY PRINCIPLES
+
+TEAMVB intends to follow the following principles when handling personal information.
+
+Transparency: We aim to tell users what information is collected and why it is needed.
+
+Purpose limitation: Information should be used for the purpose disclosed at the time of collection or another lawful and compatible purpose.
+
+Data minimisation: Features should request only the information reasonably required for their operation.
+
+Accuracy: Users should have a reasonable opportunity to correct inaccurate account information where the service supports profile editing.
+
+Storage limitation: Information should not be retained indefinitely when it is no longer required for the purpose for which it was collected, subject to legal, security and operational retention requirements.
+
+Security: Appropriate technical and organisational safeguards should be applied to information handled by the service.
+
+Accountability: Privacy questions and complaints should have a clearly identified contact mechanism.
+
+These principles guide the intended operation of the TEAMVB ecosystem. Actual technical implementation must be checked regularly to ensure that the application and its service providers follow the disclosures in this Policy.
+
+5. INFORMATION WE MAY COLLECT
+
+The information handled by TEAMVB depends on how a person uses the services.
+
+Not every user provides every category of information.
+
+5.1 Account and Registration Information
+
+When a person registers or signs in, the application may process information needed to create and manage an account.
+
+This may include:
+
+- Name or display name.
+- Email address.
+- Mobile phone number.
+- Account identifier.
+- Authentication provider identifier.
+- Profile picture, if provided.
+- Account creation details.
+- Login and session information.
+- Account status.
+- Password reset or authentication events.
+
+Study Zone supports or has been designed to support Google sign-in, mobile OTP authentication and email/password authentication, depending on the available release.
+
+When a user chooses Google sign-in, Google may provide the profile information that the user has authorised to share, such as their name, email address and profile image where requested.
+
+When mobile OTP authentication is used, the phone number is processed by the authentication service to verify the account.
+
+When email/password authentication is used, authentication credentials are handled by the configured authentication system. Passwords should never be displayed publicly or included in support messages.
+
+5.2 Profile Information
+
+Users may choose to add or change profile details.
+
+Depending on the available account settings, this may include:
+
+- Display name.
+- Profile image.
+- Class or educational level.
+- Study preferences.
+- Selected examination.
+- Other profile information voluntarily provided by the user.
+
+Profile information helps identify an account within the application and may be visible to other users in community features where those features display public or community profiles.
+
+Users should avoid placing phone numbers, home addresses, personal identification documents or other sensitive information in publicly visible profile fields.
+
+5.3 Educational and Study Information
+
+Study Zone may process information necessary to provide learning and productivity features.
+
+Depending on the feature, this information may include:
+
+- Selected class.
+- Selected examination.
+- Chosen subjects.
+- Study tasks.
+- Planner entries.
+- Focus timer sessions.
+- Study duration.
+- Streak information.
+- Test activity.
+- Resource unlock history.
+- Download history.
+- Points balance.
+- Referral activity.
+
+This information may be used to display a user's progress, organise study resources, maintain account features and provide requested application functionality.
+
+The actual storage location of individual study records depends on whether the corresponding feature stores its information locally on the device or within the configured online account service.
+
+TEAMVB should identify the storage method for each feature before making a specific claim that information is stored exclusively on the device or exclusively on a server.
+
+5.4 Messages and Community Information
+
+When users participate in Live Chat or another community communication feature, information may include:
+
+- Message text.
+- Sender account identifier.
+- Recipient or conversation identifier.
+- Display name.
+- Profile image.
+- Message timestamps.
+- Reply relationships.
+- Message delivery or read status, where available.
+- Technical records necessary to operate the chat service.
+
+Messages are processed to provide the communication feature, display conversations and maintain message ownership and functionality.
+
+Users should not share passwords, OTPs, banking information, government identification documents or confidential personal information in community conversations.
+
+Live Chat is not currently represented as an end-to-end encrypted messaging service. Users should not assume that only the sender and recipient can technically access message content.
+
+Where authorised access is necessary for security, moderation, technical troubleshooting or legal compliance, access should be restricted to the appropriate purpose and handled through suitable safeguards.
+
+6. KUSH AI AND AI-ASSISTED PROCESSING
+
+Kush AI allows users to submit questions and receive AI-generated assistance.
+
+AI processing may require information to be transmitted to a model provider or another service provider that performs the requested task.
+
+6.1 Information Submitted to Kush AI
+
+Depending on the features enabled, the information submitted may include:
+
+- Text prompts.
+- Questions.
+- Follow-up messages.
+- Images.
+- Screenshots.
+- Diagrams.
+- Charts.
+- Tables.
+- Supported documents.
+- Audio input where voice features are enabled.
+- Context required to continue a conversation.
+
+A user should assume that information deliberately submitted to an AI feature may be processed by the service provider selected for that request.
+
+Users should not submit highly sensitive personal information, passwords, OTPs, payment credentials, private medical records or confidential third-party information unless the service specifically requires it and a suitable privacy notice is provided.
+
+6.2 How AI Requests May Be Used
+
+AI requests may be processed to:
+
+- Generate an answer to a question.
+- Explain an academic concept.
+- Summarise submitted material.
+- Interpret an image or diagram.
+- Assist with coding or programming.
+- Provide educational suggestions.
+- Retrieve information through an enabled search feature.
+- Maintain conversational context.
+- Troubleshoot a failed AI request.
+
+The provider may receive the prompt, relevant attachments, limited request context and technical information required to process the request.
+
+6.3 Third-Party AI Providers
+
+Kush AI may use third-party AI models, APIs, search systems or cloud services.
+
+The specific provider may vary according to the feature and the production routing configuration.
+
+Production AI provider register: [INSERT THE ACTUAL AI PROVIDERS CURRENTLY USED IN THE RELEASED APP]
+
+Possible provider categories include:
+
+- Large language model providers.
+- Vision or image-understanding providers.
+- Search providers.
+- AI image-generation providers.
+- Cloud inference providers.
+- Infrastructure and request-routing providers.
+
+The above categories are explanatory. They do not mean that every provider is currently connected or used.
+
+TEAMVB must maintain a current list of actual production providers and review their privacy terms, data-processing arrangements, retention settings and international processing arrangements.
+
+6.4 Third-Party AI Retention
+
+A provider may temporarily process requests or maintain limited records under its own service terms.
+
+Provider practices may differ regarding:
+
+- Request logging.
+- Abuse prevention.
+- Technical diagnostics.
+- Data retention.
+- Human review.
+- Model improvement.
+- Training use.
+- Data deletion.
+
+TEAMVB does not control every independent provider's internal processing systems.
+
+Before enabling a provider for public use, TEAMVB should review whether the provider uses submitted information for model training or improvement and configure available privacy controls appropriately.
+
+No statement that AI requests are never stored, never reviewed or never used for model improvement should be made unless it is supported by the actual provider agreement and configuration.
+
+6.5 AI Responses and Accuracy
+
+AI-generated answers may be incomplete, outdated, misleading or incorrect.
+
+Users should verify important academic, legal, financial, health or safety-related information using reliable sources.
+
+Kush AI is a learning-support tool. It should not be treated as a substitute for teachers, professional advisers, official examination instructions or qualified specialists.
+
+7. KUSH AI STUDIO AND CREATIVE CONTENT
+
+Kush AI Studio is intended to support creative and educational work.
+
+Depending on the released version, users may be able to create or edit visual content, arrange design elements, generate images, prepare educational diagrams, build presentations or explore 3D objects.
+
+7.1 User-Provided Creative Inputs
+
+Creative tools may process:
+
+- Prompts.
+- Text content.
+- Uploaded images.
+- Design references.
+- Canvas elements.
+- Project names.
+- Document content.
+- Visual preferences.
+- Output format and size.
+- Other information required to complete the requested task.
+
+The specific data processed depends on the selected tool.
+
+7.2 Generated Content
+
+AI-generated or user-created output may be stored locally, saved in a project area or transmitted to a service provider for generation, rendering or delivery.
+
+TEAMVB should disclose the actual storage method used in each released tool.
+
+Users are responsible for ensuring that they have appropriate rights to upload images, logos, photographs and other source material.
+
+Users should not upload personal photographs or private documents belonging to another person without appropriate permission.
+
+7.3 Third-Party Generative Services
+
+If Studio uses an external image-generation, document, design or 3D rendering provider, that provider may process the information submitted for the requested output.
+
+The actual production providers must be listed in an updated provider notice.
+
+Features described as planned, experimental or coming soon should not be represented as active data-processing services until they are publicly enabled.
+
+8. STUDY MATERIALS, BOOKS AND EDUCATIONAL RESOURCES
+
+Study Zone may provide access to PDFs, notes, learning resources, books, modules, video links, practice material, test series and examination resources.
+
+Some resources may be created by TEAMVB, while others may be supplied by an external publisher, educator, authorised content provider or another third party.
+
+The source and distribution rights of each resource must be checked independently.
+
+The presence of an educational resource inside Study Zone does not automatically mean TEAMVB owns the copyright or distribution rights for that resource.
+
+Where applicable, third-party ownership and attribution should be displayed.
+
+Users should use downloaded material only in accordance with applicable copyright law and the terms associated with the relevant resource.
+
+Study Zone may process information relating to the resource a user views, searches for, downloads or unlocks to provide the requested functionality and maintain account records.
+
+This Policy does not grant users rights to redistribute copyrighted books, lectures, test papers or other content.
+
+9. BOOKS STORE AND PDF READER
+
+The Books Store provides an organised interface for browsing available learning materials.
+
+Depending on the installed version, it may contain Books, Modules, Test Series and Downloads sections.
+
+Information processed through these features may include:
+
+- Search terms entered in the Store.
+- Resource identifiers.
+- Selected book or module.
+- Download requests.
+- Unlock history.
+- PDF reading state.
+- Last opened page, where saved.
+- User account identifier.
+- Download status.
+- Technical error information.
+
+The PDF reader may use locally stored files or content delivered through online requests.
+
+If a document is downloaded to the device, the downloaded copy may remain in the relevant device storage until the user deletes it or the application removes it through its own storage-management function.
+
+Deleting an account does not automatically guarantee the deletion of a file that the user has independently copied to another device folder or shared outside the application.
+
+10. UP BOARD STUDY HUB
+
+The UP Board Study Hub is designed to provide educational resources for supported classes and examinations.
+
+Depending on the release, features may include:
+
+- Class selection.
+- Time Tables.
+- Short Notes.
+- Books.
+- Model Papers.
+- Unsolved Papers.
+- Resource unlocking.
+- Points balance.
+- My Downloads.
+- Unlock history.
+
+When users access these features, Study Zone may process information about their selected class, resource selection, points balance, download requests and unlock history.
+
+Points are application rewards. They are not represented as cash, bank deposits, investment balances or withdrawable money.
+
+Some resources may require eligible points to unlock.
+
+Information about resource access may be associated with the account to prevent repeated unlocking where the application rules provide that functionality.
+
+11. POINTS, REFERRALS AND REWARDS
+
+Study Zone may provide a referral programme.
+
+Where enabled, the system may process:
+
+- Referral codes.
+- Referring account identifier.
+- Referred account identifier.
+- Referral status.
+- Successful referral records.
+- Points awarded.
+- Points used.
+- Unlock history.
+- Fraud-prevention records.
+
+Referral information is used to determine eligibility and maintain an accurate points balance.
+
+Users must not create false identities, manipulate referral records, abuse referral functionality or attempt to obtain rewards through deceptive activity.
+
+Referral codes should be shared responsibly and should not be used to expose another person's private information.
+
+TEAMVB may investigate suspected abuse, invalid referrals or technical manipulation to protect users and the integrity of the reward system.
+
+Points should not be shared as an alternative to transferring money or purchasing a financial product.
+
+12. LIVE CHAT AND COMMUNITY FEATURES
+
+Live Chat is intended to help students communicate within the Study Zone application.
+
+The feature may process messages, display names, profile photos, conversation identifiers, timestamps and message-status information.
+
+Users should communicate respectfully and avoid sharing sensitive information.
+
+The community feature is not designed to be a private financial, medical or confidential messaging service.
+
+Unless a separate feature notice expressly states otherwise, Live Chat should not be described as end-to-end encrypted.
+
+Users should assume that messages may be processed by the underlying application infrastructure and authorised personnel when necessary for support, security, moderation, abuse prevention or legal compliance.
+
+TEAMVB may restrict or remove content that violates applicable laws, threatens user safety, infringes intellectual property rights, contains abusive material or harms the functioning of the community.
+
+Any report, block, automatic deletion or other moderation functionality should be described as active only after it has been implemented in the released version.
+
+13. FOCUS TIMER AND STUDY PLANNER
+
+The Study Zone Focus Timer and Planner are designed to help users organise their learning routines.
+
+Depending on the release, the Focus Timer may process:
+
+- Timer settings.
+- Session durations.
+- Break preferences.
+- Daily activity.
+- Session completion.
+- Streak information.
+
+The Planner may process:
+
+- Subject names.
+- Task descriptions.
+- Scheduled times.
+- Repeated schedules.
+- Reminder settings.
+- Optional notes.
+- Task completion status.
+
+Some information may be held locally on the device and some may be associated with the user's account if synchronisation is enabled.
+
+Notifications may be generated when the user grants notification permission and enables the relevant reminders.
+
+Users should avoid placing highly sensitive personal information in planner notes.
+
+14. DEVICE PERMISSIONS
+
+Study Zone may request Android permissions when the user activates a feature that requires them.
+
+Permissions should be requested only for a clearly explained purpose.
+
+14.1 Camera
+
+Camera access may be requested when the user chooses to capture an image for an AI question, document attachment or another supported feature.
+
+Camera permission should not be interpreted as permission for continuous recording or unrelated access.
+
+The user should be informed when a feature needs to capture an image.
+
+14.2 Photos and Media
+
+Photo or media access may be requested when the user chooses an image, screenshot or file from the device.
+
+The selected item may be transmitted to a relevant AI or cloud service if required by the requested feature.
+
+Users should review the contents of an image before submitting it.
+
+14.3 Microphone
+
+Microphone permission may be requested for voice input or other explicitly enabled voice features.
+
+Audio may be processed to convert speech into text or provide the requested voice functionality.
+
+Users should not assume that the microphone remains active after the feature has stopped.
+
+14.4 Notifications
+
+Notification permission may be requested for reminders, study schedules, relevant messages or application updates.
+
+Users can manage notification permission through Android settings.
+
+If push notification infrastructure is used, a device token or similar delivery identifier may be processed to send notifications to the relevant installation.
+
+14.5 Location
+
+Study Zone does not intentionally request precise device location for its current InMobi advertising configuration as described in the publisher setup.
+
+However, third-party advertising or network providers may infer broad location information, such as approximate city or country, from an IP address in accordance with their own privacy policies.
+
+If a future feature requires precise location, it must explain the purpose and request permission where required.
+
+Users should not assume that disabling a location permission prevents every service provider from processing approximate network-derived location.
+
+14.6 Optional Permissions
+
+A user may decline an optional permission.
+
+A feature that depends on that permission may not work until the permission is granted.
+
+Declining an optional permission should not be used as a reason to collect the same information through an undisclosed method.
+
+15. TECHNICAL AND DEVICE INFORMATION
+
+When users access the application or website, service infrastructure and third-party providers may process technical information required to deliver the service.
+
+This may include:
+
+- Device type.
+- Device model.
+- Operating system.
+- Application version.
+- Browser type.
+- Screen dimensions.
+- Language settings.
+- Network type.
+- IP address.
+- Request timestamps.
+- Error logs.
+- Diagnostic records.
+- Application identifiers.
+- Session or security tokens.
+- Advertising identifiers where an advertising SDK is enabled.
+
+Technical information may be used to diagnose errors, maintain security, prevent abuse, improve compatibility and deliver requested features.
+
+The exact categories depend on the installed application, operating system, configured SDKs and service providers.
+
+16. ADVERTISING AND INMOBI
+
+Study Zone may display advertisements to support the continued operation and maintenance of the application.
+
+Depending on the released build and ad-network configuration, advertising formats may include:
+
+- Banner advertisements.
+- Native advertisements.
+- Interstitial advertisements.
+- Rewarded video advertisements.
+
+The appearance of a particular format depends on the actual application implementation and advertising inventory.
+
+16.1 Advertising Service Providers
+
+Study Zone has been configured for integration with InMobi advertising services.
+
+When InMobi SDK functionality is active, InMobi may process certain information from the device and interactions with advertisements.
+
+According to InMobi's published Privacy Policy, categories may include:
+
+- Advertising identifiers.
+- Device identifiers.
+- IP address.
+- Network information.
+- App name and version.
+- SDK version.
+- Device type and operating system.
+- Screen characteristics.
+- Advertisement identifiers and formats.
+- Whether an advertisement was displayed, viewed or interacted with.
+
+The exact information processed depends on the SDK configuration, device settings, permissions and applicable consent choices.
+
+InMobi may share information with advertisers, demand partners, marketing partners and service providers as described in its own privacy documentation.
+
+Users should review the InMobi Privacy Policy:
+
+https://advertising.inmobi.com/privacy-policy
+
+16.2 Advertising and Location
+
+The current publisher configuration has been set to avoid granting InMobi access to device location collected through the app's location permission.
+
+This does not necessarily prevent all approximate location processing.
+
+For example, an advertising service may derive city-level or country-level information from an IP address, subject to its privacy policy and applicable law.
+
+16.3 Advertising Choices
+
+Where supported by Android and the advertising provider, users may have controls over advertising identifiers and personalised advertising preferences.
+
+The availability of these choices depends on the device and provider.
+
+The application should respect legally required advertising consent and age-related advertising restrictions.
+
+16.4 Rewarded Advertisements
+
+Where rewarded advertising is enabled, a user may voluntarily choose to view an advertisement in exchange for a disclosed in-app benefit.
+
+The conditions of the reward should be displayed before the user chooses to participate.
+
+A reward should not require the user to click an advertisement.
+
+Users should not be instructed or encouraged to click advertisements artificially.
+
+16.5 Third-Party Advertising Responsibility
+
+Third-party advertising providers operate under their own privacy policies and contractual terms.
+
+TEAMVB should review the current SDK documentation, consent configuration and advertising-provider requirements before releasing an update.
+
+The app's Privacy Policy should be updated if a new advertising network or mediation provider is added.
+
+17. WEBSITE PRIVACY
+
+The TEAMVB website may be accessed without creating an application account.
+
+When a visitor accesses the website, the hosting and delivery infrastructure may process technical request information.
+
+The supplied TEAMVB website is deployed through Vercel. Vercel's Privacy Notice explains that its infrastructure may process website traffic information, IP addresses, device information, logs and diagnostic information.
+
+Vercel's Privacy Notice is available at:
+
+https://vercel.com/legal/privacy-notice
+
+The exact information available to TEAMVB depends on the hosting configuration and enabled website tools.
+
+The website may contain product pages, information about Study Zone, Kush AI, Kush AI Studio, download links, help resources and social-media links.
+
+If the website uses a separate analytics, cookie, advertising or form-processing service, that service should be listed in this Policy before the relevant feature is activated.
+
+18. COOKIES, LOCAL STORAGE AND SIMILAR TECHNOLOGIES
+
+A website may use cookies, local storage, session storage or similar browser technologies for functionality.
+
+Depending on the actual implementation, these technologies may be used to:
+
+- Remember language preferences.
+- Maintain a website session.
+- Remember whether a download popup has already appeared.
+- Preserve interface settings.
+- Support security.
+- Maintain a temporary form state.
+- Improve navigation.
+
+The actual storage technologies used by the website must be verified from the deployed source code.
+
+If analytics or advertising cookies are introduced, the website should provide the relevant disclosure and consent controls where required.
+
+Clearing browser storage may remove saved preferences and temporary settings.
+
+A browser cookie is not necessarily the same as an application account record.
+
+19. HOW INFORMATION IS USED
+
+Information may be processed for the following purposes, where relevant to the feature used:
+
+Account Management: To create, authenticate, maintain and secure user accounts.
+
+Application Delivery: To provide the features selected by the user.
+
+Educational Access: To display learning resources, documents, study tools and educational information.
+
+AI Assistance: To transmit requests to the applicable AI service and return responses.
+
+Creative Services: To process prompts and creative inputs for enabled Kush AI Studio functionality.
+
+Community Communication: To deliver messages and maintain the operation of Live Chat.
+
+Study Productivity: To maintain requested timer, planner, reminder and progress functions.
+
+Downloads: To deliver files and maintain relevant download records.
+
+Points and Referrals: To calculate eligible rewards and prevent misuse.
+
+Advertisements: To request, display and measure advertisements through the configured advertising provider.
+
+Security: To identify suspicious activity, prevent fraud and protect accounts.
+
+Support: To respond to user questions, complaints and requests.
+
+Maintenance: To investigate application failures and improve reliability.
+
+Legal Compliance: To respond to lawful requirements, protect rights and address disputes.
+
+A feature should not use information for an unrelated purpose without an appropriate disclosure or lawful basis.
+
+20. LEGAL BASIS AND USER CHOICES
+
+The legal basis for processing depends on the user's location, the feature used and applicable law.
+
+Depending on the circumstances, information may be processed:
+
+- To provide a service requested by the user.
+- With the user's consent.
+- To maintain account and application security.
+- To comply with legal obligations.
+- To establish, exercise or defend legal claims where permitted.
+- For other lawful purposes recognised by applicable law.
+
+Where consent is required, it should be specific, informed and obtained through an appropriate mechanism.
+
+Users should be able to withdraw consent where the relevant law provides that right.
+
+Withdrawal of consent may affect the features that depend on the information.
+
+A request to withdraw consent should not affect processing that must lawfully continue for a separate legal obligation or permitted purpose.
+
+21. SHARING OF INFORMATION
+
+TEAMVB may need to share limited information with service providers to operate requested functionality.
+
+Information should be shared only to the extent reasonably necessary for the relevant purpose and subject to applicable legal requirements.
+
+21.1 Hosting and Infrastructure Providers
+
+Website and application infrastructure providers may process technical request information, logs, device details or other operational information.
+
+The provider's role depends on the service being used.
+
+21.2 Authentication Providers
+
+Authentication providers may process email addresses, phone numbers, passwords, user-agent information, IP addresses and account identifiers.
+
+Firebase Authentication may process these categories when used by the application.
+
+Firebase's published privacy documentation is available at:
+
+https://firebase.google.com/support/privacy
+
+21.3 AI and Search Providers
+
+AI or search providers may receive user prompts, selected attachments and request context to process a query.
+
+Their own privacy notices and service terms govern their independent processing activities.
+
+21.4 Advertising Providers
+
+Advertising providers may receive device and advertising information as described in their respective policies.
+
+21.5 Support Providers
+
+A service provider used to receive contact-form submissions or support emails may process the information entered into the form.
+
+21.6 Legal and Safety Disclosures
+
+Information may be disclosed where required by a valid legal process or where disclosure is reasonably necessary to protect users, the public, the application or the rights of TEAMVB.
+
+Any such disclosure should be limited to the applicable lawful purpose.
+
+21.7 Business or Service Changes
+
+If TEAMVB's services or operating arrangements change, information may need to be transferred to a successor service provider or lawful operator.
+
+Any transfer should be handled in accordance with applicable law and appropriate privacy safeguards.
+
+22. DATA NOT INTENDED TO BE SOLD
+
+TEAMVB does not intend to operate a business that sells user account records or private conversations as a standalone data-broker product.
+
+This statement does not mean that advertising SDKs, authentication providers, hosting providers or AI service providers never receive information.
+
+Their respective processing and sharing activities are described in their own notices and in the relevant sections of this Policy.
+
+TEAMVB should review any new commercial partnership to ensure that information is not shared for an undisclosed or incompatible purpose.
+
+If the service's commercial model changes in a way that affects personal information, this Policy and any required consent mechanism should be updated.
+
+23. INTERNATIONAL DATA PROCESSING
+
+Some service providers may process information through infrastructure located outside the user's country.
+
+For example, cloud authentication, hosting, AI processing, search and advertising services may use global infrastructure.
+
+The country in which information is processed depends on the provider, the particular service and its configuration.
+
+The user should review relevant third-party privacy notices to understand the provider's own data-processing arrangements.
+
+TEAMVB should select providers that offer appropriate contractual and security protections and should follow applicable cross-border transfer requirements.
+
+No specific data residency or country-only storage guarantee should be made unless the relevant service configuration and contract support it.
+
+24. DATA RETENTION
+
+TEAMVB intends to retain information only for as long as reasonably necessary for the purpose for which it was collected, subject to applicable legal and security requirements.
+
+Different categories of information may have different retention periods.
+
+24.1 Account Information
+
+Account information may be retained while the account remains active and for a limited period afterward where needed for deletion processing, security, legal compliance or dispute resolution.
+
+24.2 Authentication Information
+
+Authentication providers apply their own retention rules.
+
+Firebase publishes information about the retention of authentication data and the deletion of associated records. Its exact retention schedule is governed by its service and privacy documentation.
+
+24.3 Chat Messages
+
+Messages may remain available while the conversation feature and applicable account records remain active.
+
+The actual deletion and retention behaviour should be verified against the live database configuration.
+
+24.4 AI Requests
+
+AI providers may apply their own temporary processing and request-retention rules.
+
+TEAMVB should not promise a fixed AI prompt deletion period until the production provider configuration has been checked.
+
+24.5 Advertising Information
+
+Advertising providers apply their own retention rules.
+
+InMobi's October 2026 Privacy Policy describes retention of marketing-platform information for up to thirteen months, subject to the exceptions and conditions set out in that policy.
+
+This is an InMobi policy statement, not a blanket retention period for every category of information held by TEAMVB.
+
+24.6 Technical and Security Records
+
+Technical records may be retained for the time necessary to investigate errors, maintain security, prevent abuse and meet applicable legal requirements.
+
+24.7 Deletion and Backups
+
+Deleting information from an active service does not necessarily remove every backup copy immediately.
+
+Some service providers may maintain backups for a limited period under their own data-management schedules.
+
+Where a provider controls a backup-retention period, TEAMVB cannot promise immediate removal from every backup system.
+
+The actual retention periods and deletion schedules for TEAMVB-controlled databases must be documented and reviewed before publication of this Policy.
+
+25. ACCOUNT DELETION
+
+Users with a Study Zone account may request permanent account deletion through the available account-management settings.
+
+Where implemented, the available method is:
+
+Study Zone → Settings → Account → Delete Account.
+
+Users may also contact:
+
+teamvb27@gmail.com
+
+When an account deletion request is received, the responsible service operator should verify the request and begin the applicable deletion process.
+
+Deletion may involve:
+
+- Account identifiers.
+- Profile information.
+- Authentication records.
+- User-associated content.
+- Chat records.
+- Study records.
+- Points and referral records.
+- Account-associated downloads or saved information.
+
+The exact information that can be deleted depends on the technical architecture and applicable legal requirements.
+
+Some records may need to be retained for legal compliance, account-security investigations, prevention of fraud, dispute resolution or the enforcement of lawful obligations.
+
+Where a service provider controls authentication or backup data, deletion may also depend on that provider's deletion and backup schedules.
+
+The operator must not treat account deactivation or temporary suspension as a substitute for a genuine deletion request where deletion is required by law.
+
+The user should receive a reasonable acknowledgement and appropriate information about the completion or status of a deletion request.
+
+Account deletion processing target: [INSERT THE ACTUAL INTERNAL PROCESSING TIMEFRAME]
+
+A user should be warned before deletion if the action permanently removes access to account-associated points, unlock history or other information that cannot be recovered.
+
+Downloaded copies that have already been saved outside the application may remain on the user's device or in places to which the user previously copied them.
+
+26. SECURITY SAFEGUARDS
+
+TEAMVB intends to use reasonable technical and organisational safeguards to protect information from unauthorised access, alteration, disclosure, loss or misuse.
+
+Depending on the actual implementation, safeguards may include:
+
+- Secure authentication.
+- Access controls.
+- Restricted administrative access.
+- HTTPS for network communication.
+- Secure API configuration.
+- Application permission controls.
+- Database access restrictions.
+- Monitoring for suspicious activity.
+- Software updates.
+- Error investigation.
+- Credential-management procedures.
+- Backup and recovery procedures.
+
+Security practices should be reviewed whenever the application, server, SDK or third-party provider changes.
+
+Access to user information should be limited to persons and services that require it for authorised purposes.
+
+API keys and secret credentials should not be exposed in publicly accessible source code or application logs.
+
+Administrative tools should use appropriate access controls.
+
+Sensitive information should not be sent through public support channels unless the user is specifically instructed to use an appropriate secure process.
+
+No software, application, internet connection or database can be guaranteed to be completely secure.
+
+TEAMVB does not claim that the application provides end-to-end encryption for Live Chat unless that feature is actually implemented and independently verified.
+
+27. CHILDREN, TEENAGERS AND STUDENT PRIVACY
+
+Study Zone is designed as a student-oriented application. Students may include people below the age of eighteen.
+
+Protecting the personal information of younger users is particularly important.
+
+The applicable legal definition of a child may depend on the country and relevant legislation.
+
+Under India's Digital Personal Data Protection Act, 2023, a child is generally a person who has not completed eighteen years of age.
+
+Where applicable law requires verifiable parental or lawful guardian consent before processing a child's personal data, the service must obtain that consent through a compliant mechanism.
+
+The service must also comply with restrictions on harmful processing, behavioural monitoring and targeted advertising directed at children where those requirements apply.
+
+TEAMVB should not treat a user's simple confirmation that they are old enough as a substitute for verifiable parental consent when the law requires a verification mechanism.
+
+Where required, TEAMVB must configure the account and consent flow to ensure that the appropriate parent or lawful guardian is involved before collecting or using a child's personal information.
+
+A parent or lawful guardian who believes that a child has provided personal information without the required consent may contact:
+
+teamvb27@gmail.com
+
+The contact message should identify the relevant account or issue without unnecessarily including sensitive identification documents.
+
+TEAMVB should review the report, take appropriate steps and restrict or delete information where required by law.
+
+Younger users should be encouraged to ask a parent or guardian for assistance before sharing personal information, uploading files, using community features or submitting content to external AI services.
+
+Users should never share passwords, OTPs, banking details, private documents, home addresses or sensitive family information in public chats.
+
+The application should not knowingly encourage minors to disclose information unrelated to the feature they are using.
+
+Age-related advertising restrictions must be implemented according to the requirements that apply to the service and the advertising provider.
+
+Where child-directed advertising or behavioural targeting is prohibited, the application and its advertising configuration must be set up accordingly.
+
+The existence of this section does not, by itself, establish that a technical parental-consent mechanism has already been implemented. TEAMVB must verify and implement the necessary technical and operational measures before processing children's data where the law requires them.
+
+28. USER PRIVACY RIGHTS
+
+Subject to applicable law, users may have rights relating to their personal information.
+
+These rights may include:
+
+- The right to request information about personal data processing.
+- The right to request correction of inaccurate information.
+- The right to request deletion of personal information.
+- The right to withdraw consent where consent is the relevant legal basis.
+- The right to raise a privacy complaint.
+- The right to nominate another person where the law provides such a right.
+- The right to receive information about relevant processing and service providers.
+
+The availability and scope of these rights depend on the user's location and applicable legal requirements.
+
+28.1 Requests for Access
+
+A user may ask whether TEAMVB processes information associated with their account.
+
+The request should contain enough information to identify the account without requiring unnecessary sensitive information.
+
+28.2 Requests for Correction
+
+Where the application allows profile editing, users may update information through the relevant account settings.
+
+For other corrections, users may contact the privacy address.
+
+28.3 Requests for Deletion
+
+Users may use the account-deletion option or send a request by email.
+
+TEAMVB may request reasonable information to confirm that the request relates to the correct account.
+
+28.4 Consent Withdrawal
+
+Where a feature relies on consent, the user may withdraw consent through the available control or by contacting TEAMVB where no direct control is available.
+
+Withdrawal may prevent the relevant feature from continuing to operate.
+
+28.5 Grievances and Complaints
+
+Privacy questions and complaints may be submitted using:
+
+teamvb27@gmail.com
+
+The message should include a clear description of the issue and the relevant service.
+
+TEAMVB should acknowledge and handle the complaint through an appropriate review process and within applicable legal timeframes.
+
+29. DATA ACCURACY AND ACCOUNT RESPONSIBILITY
+
+Users should provide accurate account information when creating or updating an account.
+
+Incorrect or outdated information may affect account recovery, communication, verification or access to particular features.
+
+Users should not create an account using another person's identity or impersonate another student.
+
+Users are responsible for keeping their account credentials confidential.
+
+Passwords and OTPs should never be shared with another user or sent to an unofficial support contact.
+
+If a user suspects unauthorised access, they should use the available account-security controls and contact TEAMVB.
+
+TEAMVB may investigate suspicious account activity and take appropriate steps to protect the account and other users.
+
+30. THIRD-PARTY LINKS AND EXTERNAL SERVICES
+
+TEAMVB websites and the Study Zone application may contain links to external websites, educational platforms, video platforms, social networks, repositories, cloud services or third-party content providers.
+
+Examples may include:
+
+- WhatsApp.
+- Telegram.
+- X.
+- GitHub.
+- Educational content platforms.
+- External document or video services.
+- Third-party publisher websites.
+- AI provider services.
+
+When a user follows an external link, the user may leave the TEAMVB website or application environment.
+
+The external provider's own privacy policy and terms govern its handling of information.
+
+TEAMVB does not control every external service's privacy practices, security measures, content or availability.
+
+Users should review an external service's privacy policy before submitting personal information or uploading documents.
+
+31. SOCIAL MEDIA AND COMMUNITY CONTACT
+
+TEAMVB may maintain public social-media and community channels for announcements, support information and product updates.
+
+These channels may include WhatsApp, Telegram and X.
+
+Information a user posts publicly on an external social platform may be visible to other users according to that platform's settings.
+
+A direct message or support request sent through an external platform may be processed under that platform's privacy policy.
+
+Users should not post personal identification numbers, passwords, OTPs, bank information or private account information in a public social-media comment.
+
+For account-related privacy requests, users should use the official support email where appropriate.
+
+32. WEBSITE CONTACT FORMS
+
+The TEAMVB website may provide a contact or Help & Support form.
+
+A contact form may ask for:
+
+- Name.
+- Email address.
+- Subject.
+- Message.
+- Information voluntarily included in the request.
+
+This information is used to understand and respond to the request.
+
+The form-processing provider, email provider or hosting infrastructure may also process technical information required to transmit or protect the submission.
+
+Users should not upload passwords, OTPs, banking details, identity documents or confidential third-party files through a general support form.
+
+Actual form processor: [INSERT THE REAL FORM PROVIDER USED BY THE LIVE WEBSITE]
+
+The support form should display a clear notice explaining how the submitted information will be used.
+
+If the form is not available, users may contact teamvb27@gmail.com.
+
+33. EMAIL COMMUNICATION
+
+TEAMVB may use the email address supplied by a user to respond to a support request, provide account-related information or communicate about a specific service issue.
+
+Messages should be limited to the relevant purpose.
+
+Users should distinguish official TEAMVB contact methods from unsolicited messages pretending to represent TEAMVB.
+
+TEAMVB should not request a user's password or OTP through email.
+
+If a support request involves sensitive information, the support process should use an appropriately protected method.
+
+34. ANALYTICS, DIAGNOSTICS AND PERFORMANCE
+
+The application or website may use technical diagnostics or analytics tools if they are enabled in the released version.
+
+Such tools may process information such as:
+
+- App version.
+- Device type.
+- Browser.
+- Performance information.
+- Crash reports.
+- Error codes.
+- Interaction events.
+- Page response information.
+- Technical timestamps.
+
+Analytics may help identify failures, understand feature reliability and improve application performance.
+
+Actual analytics and diagnostic tools: [LIST EVERY ENABLED TOOL, OR REMOVE THIS PLACEHOLDER AND STATE THAT NO ADDITIONAL ANALYTICS TOOL IS USED AFTER VERIFYING THE BUILD]
+
+A third-party analytics SDK must not be omitted from the Privacy Policy simply because it is included indirectly through another software library.
+
+TEAMVB should maintain an inventory of third-party SDKs in the Android application.
+
+35. APP UPDATES AND VERSION CHANGES
+
+Study Zone may receive updates to add features, fix problems, improve security or change the way particular services operate.
+
+An update may change:
+
+- Permissions.
+- Data-processing requirements.
+- Authentication methods.
+- AI providers.
+- Advertising SDKs.
+- Storage methods.
+- Third-party integrations.
+- Account settings.
+
+If an update materially changes the processing of personal information, the relevant disclosures and consent mechanisms should be reviewed before or when the update is released.
+
+Users should install application updates from official and trusted distribution channels.
+
+36. INFORMATION USERS SHOULD NOT SUBMIT
+
+For their own safety, users should avoid submitting information that is not required by the service.
+
+Examples include:
+
+- Passwords.
+- OTPs.
+- Bank account credentials.
+- Payment card security codes.
+- Government identification numbers.
+- Private family documents.
+- Medical records.
+- Confidential school records belonging to another person.
+- Private photographs of other people without permission.
+- Home addresses in public chat.
+- Another person's login details.
+
+AI and community features may involve processing by external systems.
+
+Before submitting a file, users should consider whether the file contains private information and whether the relevant service needs that information to complete the requested task.
+
+37. COPYRIGHT AND USER-SUBMITTED CONTENT
+
+Users may submit images, text, prompts, documents and other materials to supported features.
+
+Users remain responsible for ensuring that they have the right to submit such material.
+
+Uploading content does not automatically transfer ownership of that content to TEAMVB.
+
+Where processing requires a temporary technical licence to receive, store, transmit, convert or generate the requested result, that processing should be limited to the disclosed service purpose and applicable legal requirements.
+
+Users must not use the service to distribute private information, impersonate another person, infringe intellectual property rights or violate applicable laws.
+
+This section does not replace separate Terms and Conditions or content-use rules.
+
+38. SECURITY INCIDENTS
+
+If TEAMVB becomes aware of a security incident involving personal information, the incident should be assessed and handled according to the applicable incident-response process.
+
+Depending on the nature and legal requirements of the incident, appropriate action may include:
+
+- Investigating the event.
+- Restricting affected access.
+- Securing compromised credentials.
+- Fixing the relevant vulnerability.
+- Contacting affected service providers.
+- Preserving relevant evidence.
+- Notifying affected users or authorities where required.
+- Reviewing safeguards to reduce the likelihood of recurrence.
+
+TEAMVB should not conceal a reportable breach where applicable law requires notification.
+
+The handling of a security incident may require cooperation with infrastructure or authentication providers.
+
+39. INTERNATIONAL USERS
+
+TEAMVB products may be accessed by people outside India.
+
+Users accessing the service from another country may be subject to local privacy and consumer-protection laws.
+
+The availability of a feature does not mean that every feature is lawfully available in every country.
+
+Where local law requires additional disclosures, consent, age verification or user controls, the service should provide those requirements where applicable.
+
+Users are responsible for understanding any local restrictions that apply to their use of external services and downloadable content.
+
+40. LEGAL COMPLIANCE
+
+TEAMVB aims to operate its services in accordance with applicable privacy, security, consumer-protection, intellectual-property and digital-service laws.
+
+Relevant legal frameworks may include:
+
+- Information Technology Act, 2000 and applicable rules.
+- Digital Personal Data Protection Act, 2023.
+- Digital Personal Data Protection Rules, 2025.
+- Applicable consumer-protection legislation.
+- Applicable advertising and telecommunications requirements.
+- Other privacy laws that apply to users in their respective jurisdictions.
+
+The application of a particular law depends on the nature of the service, the relevant processing and the commencement and scope of the legal provision.
+
+TEAMVB should review changes in applicable law and update its practices, notices and technical systems as necessary.
+
+This Policy does not state that TEAMVB has received a government certification, regulatory approval or third-party compliance audit unless such status has actually been obtained.
+
+41. CHANGES TO THIS PRIVACY POLICY
+
+TEAMVB may update this Policy when:
+
+- A new feature is introduced.
+- A current feature changes.
+- A service provider is added or removed.
+- An advertising or analytics SDK changes.
+- The storage or retention method changes.
+- Applicable laws change.
+- A privacy or security process is improved.
+- A user-rights process changes.
+
+The latest version should be published on the official website.
+
+The effective date and last-updated date should be revised whenever a material change is made.
+
+Where applicable law requires notice or fresh consent, TEAMVB should provide the required notice or consent mechanism.
+
+A user should not be expected to discover a material change only by searching through an old email or an unrelated social-media post.
+
+If a change significantly affects a user's ability to use a service, the relevant explanation should be provided in a clear and accessible manner.
+
+42. HOW TO CONTACT TEAMVB
+
+For privacy questions, account information requests, corrections, deletion requests, security concerns or complaints, contact:
+
+TEAMVB – Privacy and Support
+
+Email: teamvb27@gmail.com
+
+Official Website:
+https://teamvbstudyzone.vercel.app/
+
+Study Zone Website:
+https://bhairamdeen75-png.github.io/Study-Zone/
+
+Telegram Support:
+https://t.me/bkstudyzone
+
+Official Telegram:
+https://t.me/theteamvb
+
+WhatsApp Community:
+https://chat.whatsapp.com/FMwaF18mpAt3hbp2JpV8MX?s=cl&p=a&iam=2
+
+X:
+https://x.com/theteamvb
+
+Please use the email address for account-specific privacy requests.
+
+Do not send passwords, OTPs, full payment credentials or unnecessary identity documents.
+
+TEAMVB will review privacy-related enquiries through the available support process and respond as reasonably possible.
+
+Privacy Contact Email: teamvb27@gmail.com
+
+Grievance or privacy officer, if formally appointed: [INSERT NAME AND CONTACT DETAILS, OR REMOVE THIS LINE IF NOT APPLICABLE]
+
+43. THIRD-PARTY PRIVACY POLICIES
+
+The following policies may help users understand how relevant external service providers handle information.
+
+Google Privacy Policy:
+https://policies.google.com/privacy
+
+Firebase Privacy and Security:
+https://firebase.google.com/support/privacy
+
+InMobi Privacy Policy:
+https://advertising.inmobi.com/privacy-policy
+
+Vercel Privacy Notice:
+https://vercel.com/legal/privacy-notice
+
+Google's Sign in with Google documentation:
+https://developers.google.com/identity/gsi/web/guides/overview
+
+These links are provided for transparency. They do not mean that every service or integration described by those providers is necessarily enabled in every TEAMVB product.
+
+44. IMPORTANT PRIVACY NOTICE FOR USERS
+
+Before using Study Zone, Kush AI or Kush AI Studio, users should understand the following:
+
+1. Account registration may require personal information such as an email address or phone number.
+2. Profile details may appear in community features where the application displays them.
+3. AI prompts, images and supported files may be sent to external processing providers.
+4. Live Chat should not be treated as end-to-end encrypted unless an applicable feature notice specifically confirms it.
+5. Advertising providers may process device identifiers, network information and advertisement interaction data.
+6. Device permissions should be granted only when the corresponding feature is needed.
+7. External links open services that have their own policies.
+8. Account deletion should be requested through the available account settings or privacy contact.
+9. Underage users should involve a parent or lawful guardian wherever required by applicable law.
+10. Users should not share passwords, OTPs or confidential documents in public community areas.
+
+Privacy depends on the actual technical behaviour of the application and its connected providers. TEAMVB should keep this Policy aligned with every public release.
+
+45. FINAL STATEMENT
+
+TEAMVB believes that technology should help people learn, create and communicate without making privacy unnecessarily complicated.
+
+Study Zone, Kush AI and Kush AI Studio are part of an evolving product ecosystem. As these services develop, the privacy practices and technical safeguards must also develop.
+
+We aim to explain our information practices clearly, use information for appropriate purposes, maintain reasonable safeguards, work with responsible service providers and provide a meaningful way for users to contact us about their privacy.
+
+Users are encouraged to read this Policy before creating an account, submitting content to AI services, participating in Live Chat or using advertising-supported features.
+
+Thank you for being part of the TEAMVB and Study Zone community.
+
+TEAMVB
+Study Zone – Your Smart Study Companion
+Ratta nahi, concept clear!
+
+Email: teamvb27@gmail.com
+
+Website: https://teamvbstudyzone.vercel.app/
+
+END OF PRIVACY POLICY
