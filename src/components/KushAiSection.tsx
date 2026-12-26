@@ -93,6 +93,7 @@ export function KushAiSection({
               {(controlsState) => (
                 <KushAiOrbCanvas
                   accentHex={activeMode.accentHex}
+                  shapeVariant={activeMode.shapeVariant}
                   force2D={force2D}
                   controlsState={controlsState}
                 />

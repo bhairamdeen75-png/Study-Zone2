@@ -16,6 +16,7 @@ import {
 
 interface StudioLabCanvasProps {
   activeAccentHex?: string;
+  activeAreaId?: string;
   force2D?: boolean;
   controlsState?: SceneControlState;
 }
@@ -26,11 +27,13 @@ const DEFAULT_STUDIO_TARGET = new THREE.Vector3(0, 0, 0);
 
 export function StudioLabCanvas({
   activeAccentHex = '#d946ef',
+  activeAreaId = 'ai-photo',
   force2D = false,
   controlsState,
 }: StudioLabCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const accentRef = useRef(activeAccentHex);
+  const areaRef = useRef(activeAreaId);
   const controlsRef = useRef<ReturnType<typeof createSceneOrbitControls> | null>(null);
   const resetAnimRef = useRef(false);
   const interactiveRef = useRef(controlsState?.interactive ?? false);
@@ -38,6 +41,7 @@ export function StudioLabCanvas({
   const [fallbackActive, setFallbackActive] = useState(force2D);
 
   accentRef.current = activeAccentHex;
+  areaRef.current = activeAreaId;
   interactiveRef.current = controlsState?.interactive ?? false;
   autoRotateRef.current = controlsState?.autoRotate ?? false;
 
@@ -189,20 +193,107 @@ export function StudioLabCanvas({
     });
     studioGroup.add(barGroup);
 
-    // 3D geometric sculpture (3D Lab symbol) floating right
-    const sculpture = new THREE.Mesh(
-      new THREE.TorusKnotGeometry(0.52, 0.16, 72, 16),
-      new THREE.MeshPhysicalMaterial({
-        color: 0xa78bfa,
-        metalness: 0.85,
-        roughness: 0.18,
-        clearcoat: 0.8,
-        emissive: 0x6d28d9,
-        emissiveIntensity: 0.35,
-      })
-    );
-    sculpture.position.set(1.95, 0.45, 0.55);
+    // Holographic tool sculpture on the right — morphs per selected Studio area
+    const sculpture = new THREE.Group();
+    sculpture.position.set(1.95, 0.42, 0.58);
     studioGroup.add(sculpture);
+
+    const holoMat = new THREE.MeshPhysicalMaterial({
+      color: 0xa78bfa,
+      metalness: 0.78,
+      roughness: 0.18,
+      clearcoat: 0.8,
+      emissive: 0x6d28d9,
+      emissiveIntensity: 0.42,
+    });
+    const accentHoloMat = new THREE.MeshStandardMaterial({
+      color: 0x22d3ee,
+      emissive: 0x06b6d4,
+      emissiveIntensity: 0.7,
+      roughness: 0.25,
+      metalness: 0.5,
+    });
+
+    const toolModels: Record<string, THREE.Group> = {};
+    const makeToolGroup = (id: string) => {
+      const g = new THREE.Group();
+      toolModels[id] = g;
+      sculpture.add(g);
+      return g;
+    };
+
+    // ai-photo: layered camera aperture frame
+    const aiPhoto = makeToolGroup('ai-photo');
+    aiPhoto.add(new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.08, 12, 32), holoMat));
+    aiPhoto.add(new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.65, 0.14), accentHoloMat));
+
+    // design: floating poster grid blocks
+    const design = makeToolGroup('design');
+    for (let i = 0; i < 4; i++) {
+      const tile = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.42, 0.08), i % 2 === 0 ? holoMat : accentHoloMat);
+      tile.position.set((i % 2 === 0 ? -1 : 1) * 0.28, (i < 2 ? 1 : -1) * 0.28, 0);
+      design.add(tile);
+    }
+
+    // study-studio: mind-map node graph
+    const studyStudio = makeToolGroup('study-studio');
+    studyStudio.add(new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 16), accentHoloMat));
+    for (let i = 0; i < 4; i++) {
+      const a = (i / 4) * Math.PI * 2;
+      const node = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 12), holoMat);
+      node.position.set(Math.cos(a) * 0.58, Math.sin(a) * 0.52, 0);
+      const spoke = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.56, 8), holoMat);
+      spoke.position.set(Math.cos(a) * 0.28, Math.sin(a) * 0.26, 0);
+      spoke.rotation.z = a - Math.PI / 2;
+      studyStudio.add(node, spoke);
+    }
+
+    // slides: fanned presentation deck
+    const slides = makeToolGroup('slides');
+    for (let i = 0; i < 3; i++) {
+      const card = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.54, 0.05), i === 1 ? accentHoloMat : holoMat);
+      card.position.set((i - 1) * 0.16, (i - 1) * 0.12, (i - 1) * 0.16);
+      card.rotation.y = (i - 1) * 0.18;
+      slides.add(card);
+    }
+
+    // documents: neat stacked document sheets
+    const documents = makeToolGroup('documents');
+    for (let i = 0; i < 4; i++) {
+      const sheet = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.07, 0.84), i === 3 ? accentHoloMat : holoMat);
+      sheet.position.y = (i - 1.5) * 0.18;
+      sheet.rotation.y = i * 0.1;
+      documents.add(sheet);
+    }
+
+    // photo-lab: prism lens crystal
+    const photoLab = makeToolGroup('photo-lab');
+    photoLab.add(new THREE.Mesh(new THREE.ConeGeometry(0.62, 1.05, 3), holoMat));
+    const pRing = new THREE.Mesh(new THREE.TorusGeometry(0.66, 0.03, 10, 36), accentHoloMat);
+    pRing.rotation.x = Math.PI / 2;
+    photoLab.add(pRing);
+
+    // 3d-lab: signature torus knot
+    const lab3d = makeToolGroup('3d-lab');
+    lab3d.add(new THREE.Mesh(new THREE.TorusKnotGeometry(0.48, 0.14, 64, 14), holoMat));
+
+    // projects-brand-kit: color palette cubes
+    const brandKit = makeToolGroup('projects-brand-kit');
+    const cubeColors = [0x06b6d4, 0x3b82f6, 0x8b5cf6, 0xd946ef];
+    cubeColors.forEach((hex, idx) => {
+      const cube = new THREE.Mesh(
+        new THREE.BoxGeometry(0.32, 0.32, 0.32),
+        new THREE.MeshStandardMaterial({ color: hex, emissive: hex, emissiveIntensity: 0.45, roughness: 0.25 })
+      );
+      cube.position.set((idx % 2 === 0 ? -1 : 1) * 0.28, (idx < 2 ? 1 : -1) * 0.28, idx % 2 === 0 ? 0.12 : -0.12);
+      brandKit.add(cube);
+    });
+
+    Object.keys(toolModels).forEach((key) => {
+      const active = key === areaRef.current;
+      toolModels[key].scale.setScalar(active ? 1 : 0.001);
+      toolModels[key].visible = active;
+    });
 
     // Accent crystal octahedron below sculpture
     const gem = new THREE.Mesh(
@@ -252,7 +343,14 @@ export function StudioLabCanvas({
         magLight.color.lerp(_studioTargetColor, 1 - Math.exp(-3.5 * dt));
         studioGroup.position.y = Math.sin(elapsed * 0.85) * 0.1;
         sculpture.rotation.y += dt * 0.45;
-        sculpture.rotation.x += dt * 0.28;
+        sculpture.rotation.x += dt * 0.18;
+        Object.keys(toolModels).forEach((key) => {
+          const g = toolModels[key];
+          const target = key === areaRef.current ? 1 : 0;
+          const next = THREE.MathUtils.damp(g.scale.x, target, 8, dt);
+          g.scale.setScalar(Math.max(next, 0.001));
+          g.visible = next > 0.02;
+        });
         gem.rotation.y -= dt * 0.65;
         gem.position.y = -0.82 + Math.cos(elapsed * 1.4) * 0.12;
         panelLeft.position.y = -0.25 + Math.sin(elapsed * 1.05 + 1) * 0.08;

@@ -62,6 +62,11 @@ export function detectSoftwareGl(): boolean {
   }
 }
 
+export function isMobileViewport(): boolean {
+  if (typeof window === 'undefined') return false;
+  return window.innerWidth < 768 || window.matchMedia('(pointer: coarse)').matches;
+}
+
 export function createStudioRenderer(
   container: HTMLElement,
   isSoftwareGl: boolean,
@@ -78,7 +83,8 @@ export function createStudioRenderer(
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.12;
-  renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+  // Cap at 1.5 for smooth performance on budget Android devices (1.0 on software WebGL)
+  renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.setSize(width, height);
   renderer.shadowMap.enabled = !isSoftwareGl;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;

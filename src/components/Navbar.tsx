@@ -47,7 +47,12 @@ export function Navbar({
     { label: t.studyZone, route: '/study-zone', active: currentRoute === '/study-zone' },
     { label: t.kushAi, route: '/kush-ai', active: currentRoute === '/kush-ai' },
     { label: t.studio, route: '/kush-ai-studio', active: currentRoute === '/kush-ai-studio' },
-    { label: t.ecosystem, route: '/teamvb', active: currentRoute === '/teamvb' },
+    { label: t.teamvb, route: '/teamvb', active: currentRoute === '/teamvb' },
+    { label: t.founders, route: '/founders', active: currentRoute === '/founders' },
+  ];
+
+  const mobileItems: Array<{ label: string; route: AppRoute; active: boolean }> = [
+    ...navItems,
     { label: t.support, route: '/support', active: currentRoute === '/support' },
   ];
 
@@ -169,7 +174,7 @@ export function Navbar({
                 >
                   {t.home}
                 </a>
-                {navItems.map((item) => (
+                {mobileItems.map((item) => (
                   <a
                     key={item.route}
                     href={`#${item.route}`}

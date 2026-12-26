@@ -13,8 +13,11 @@ import {
   loadSafeTexture,
 } from '../utils/webgl';
 
+import type { GuruMode } from '../data/brand';
+
 interface KushAiOrbCanvasProps {
   accentHex: string;
+  shapeVariant?: GuruMode['shapeVariant'];
   force2D?: boolean;
   controlsState?: SceneControlState;
 }
@@ -25,11 +28,13 @@ const DEFAULT_KUSH_TARGET = new THREE.Vector3(0, 0, 0);
 
 export function KushAiOrbCanvas({
   accentHex,
+  shapeVariant = 'orb',
   force2D = false,
   controlsState,
 }: KushAiOrbCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const accentRef = useRef(accentHex);
+  const shapeRef = useRef<GuruMode['shapeVariant']>(shapeVariant);
   const controlsRef = useRef<ReturnType<typeof createSceneOrbitControls> | null>(null);
   const resetAnimRef = useRef(false);
   const interactiveRef = useRef(controlsState?.interactive ?? false);
@@ -37,6 +42,7 @@ export function KushAiOrbCanvas({
   const [fallbackActive, setFallbackActive] = useState(force2D);
 
   accentRef.current = accentHex;
+  shapeRef.current = shapeVariant;
   interactiveRef.current = controlsState?.interactive ?? false;
   autoRotateRef.current = controlsState?.autoRotate ?? false;
 
@@ -111,7 +117,7 @@ export function KushAiOrbCanvas({
     const coreGroup = new THREE.Group();
     scene.add(coreGroup);
 
-    // Outer translucent crystal lattice
+    // Outer translucent crystal lattice (changes shape per Guru mode)
     const shellMat = new THREE.MeshPhysicalMaterial({
       color: 0x3b0764,
       metalness: 0.2,
@@ -121,17 +127,72 @@ export function KushAiOrbCanvas({
       opacity: 0.34,
       depthWrite: false,
     });
-    const outerShell = new THREE.Mesh(new THREE.IcosahedronGeometry(1.52, 2), shellMat);
-    outerShell.renderOrder = 2;
-    coreGroup.add(outerShell);
-
     const wireMat = new THREE.MeshBasicMaterial({
       color: 0xa855f7,
       wireframe: true,
       transparent: true,
-      opacity: 0.42,
+      opacity: 0.48,
     });
-    const lattice = new THREE.Mesh(new THREE.IcosahedronGeometry(1.56, 1), wireMat);
+
+    const variantGroups: Record<GuruMode['shapeVariant'], THREE.Group> = {
+      orb: new THREE.Group(),
+      radar: new THREE.Group(),
+      'book-crystal': new THREE.Group(),
+      knot: new THREE.Group(),
+      octa: new THREE.Group(),
+      prism: new THREE.Group(),
+      lens: new THREE.Group(),
+    };
+
+    // orb: icosahedron shell + wireframe
+    variantGroups.orb.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1.52, 2), shellMat));
+    variantGroups.orb.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1.58, 1), wireMat));
+
+    // radar: concentric swept rings
+    for (let i = 0; i < 3; i++) {
+      const rRing = new THREE.Mesh(new THREE.TorusGeometry(1.18 + i * 0.24, 0.032, 10, 48), wireMat);
+      rRing.rotation.x = Math.PI * 0.25 + i * 0.55;
+      rRing.rotation.y = i * 0.7;
+      variantGroups.radar.add(rRing);
+    }
+
+    // book-crystal: twin angled faceted slabs like open crystalline book
+    const leftLeaf = new THREE.Mesh(new THREE.BoxGeometry(1.05, 1.65, 0.18), shellMat);
+    leftLeaf.position.set(-0.66, 0, 0.08);
+    leftLeaf.rotation.y = 0.42;
+    const rightLeaf = new THREE.Mesh(new THREE.BoxGeometry(1.05, 1.65, 0.18), shellMat);
+    rightLeaf.position.set(0.66, 0, 0.08);
+    rightLeaf.rotation.y = -0.42;
+    const bookWire = new THREE.Mesh(new THREE.BoxGeometry(2.15, 1.72, 0.55), wireMat);
+    variantGroups['book-crystal'].add(leftLeaf, rightLeaf, bookWire);
+
+    // knot: torus knot for Coding & Reasoning
+    variantGroups.knot.add(new THREE.Mesh(new THREE.TorusKnotGeometry(1.15, 0.2, 64, 14), wireMat));
+    variantGroups.knot.add(new THREE.Mesh(new THREE.TorusKnotGeometry(1.12, 0.16, 48, 10), shellMat));
+
+    // octa: faceted octahedron + inner cube for Programming
+    variantGroups.octa.add(new THREE.Mesh(new THREE.OctahedronGeometry(1.68, 0), wireMat));
+    variantGroups.octa.add(new THREE.Mesh(new THREE.BoxGeometry(1.82, 1.82, 1.82), shellMat));
+
+    // prism: triangular fast-response prism
+    variantGroups.prism.add(new THREE.Mesh(new THREE.ConeGeometry(1.52, 2.35, 3), wireMat));
+    variantGroups.prism.add(new THREE.Mesh(new THREE.ConeGeometry(1.42, 2.2, 3), shellMat));
+
+    // lens: camera-aperture double torus + glass dome
+    const lensOuter = new THREE.Mesh(new THREE.TorusGeometry(1.48, 0.12, 14, 48), shellMat);
+    const lensWire = new THREE.Mesh(new THREE.TorusGeometry(1.62, 0.03, 10, 36), wireMat);
+    const lensDome = new THREE.Mesh(new THREE.SphereGeometry(1.36, 20, 20), shellMat);
+    lensDome.scale.set(1, 1, 0.35);
+    variantGroups.lens.add(lensOuter, lensWire, lensDome);
+
+    const lattice = new THREE.Group();
+    (Object.keys(variantGroups) as GuruMode['shapeVariant'][]).forEach((key) => {
+      const grp = variantGroups[key];
+      const active = key === shapeRef.current;
+      grp.scale.setScalar(active ? 1 : 0.001);
+      grp.visible = active;
+      lattice.add(grp);
+    });
     coreGroup.add(lattice);
 
     // 3 orbiting data rings
@@ -260,6 +321,14 @@ export function KushAiOrbCanvas({
 
         lattice.rotation.y += dt * 0.25;
         lattice.rotation.x += dt * 0.11;
+        // Smoothly morph visible Guru geometry variant
+        (Object.keys(variantGroups) as GuruMode['shapeVariant'][]).forEach((key) => {
+          const grp = variantGroups[key];
+          const target = key === shapeRef.current ? 1 : 0;
+          const next = THREE.MathUtils.damp(grp.scale.x, target, 8, dt);
+          grp.scale.setScalar(Math.max(next, 0.001));
+          grp.visible = next > 0.02;
+        });
         ringA.rotation.z += dt * 0.35;
         ringB.rotation.z -= dt * 0.26;
         motes.rotation.y -= dt * 0.22;

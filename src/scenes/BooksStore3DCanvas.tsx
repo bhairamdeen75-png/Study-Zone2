@@ -266,6 +266,43 @@ export function BooksStore3DCanvas({
     bookCenter.rotation.set(-0.04, -0.08, -0.02);
     showcaseGroup.add(bookCenter);
 
+    // Animated opening cover & flipping page overlay on center book
+    const coverHinge = new THREE.Group();
+    coverHinge.position.set(-0.76, 0, 0.17);
+    const hingeCoverMat = new THREE.MeshPhysicalMaterial({
+      color: 0x1e1b4b,
+      metalness: 0.55,
+      roughness: 0.25,
+      clearcoat: 0.6,
+      emissive: 0x4c1d95,
+      emissiveIntensity: 0.28,
+    });
+    const hingeCover = new THREE.Mesh(new THREE.BoxGeometry(1.5, 2.08, 0.035), hingeCoverMat);
+    hingeCover.position.set(0.75, 0, 0.02);
+    coverHinge.add(hingeCover);
+    bookCenter.add(coverHinge);
+
+    const flipPageMat = new THREE.MeshStandardMaterial({
+      color: 0xe2e8f0,
+      emissive: 0x06b6d4,
+      emissiveIntensity: 0.22,
+      roughness: 0.55,
+      side: THREE.DoubleSide,
+    });
+    const flipPageA = new THREE.Mesh(new THREE.PlaneGeometry(1.38, 1.94), flipPageMat);
+    const pageHingeA = new THREE.Group();
+    pageHingeA.position.set(-0.7, 0, 0.18);
+    flipPageA.position.set(0.69, 0, 0);
+    pageHingeA.add(flipPageA);
+    bookCenter.add(pageHingeA);
+
+    const flipPageB = new THREE.Mesh(new THREE.PlaneGeometry(1.38, 1.94), flipPageMat);
+    const pageHingeB = new THREE.Group();
+    pageHingeB.position.set(-0.7, 0, 0.175);
+    flipPageB.position.set(0.69, 0, 0);
+    pageHingeB.add(flipPageB);
+    bookCenter.add(pageHingeB);
+
     const bookRight = makeBook('Test Series', 'Exam Practice Sets', '#d946ef', 0xc026d3);
     bookRight.position.set(1.72, -0.08, -0.3);
     bookRight.rotation.set(0.04, -0.32, -0.08);
@@ -357,6 +394,16 @@ export function BooksStore3DCanvas({
         bookCenter.position.y = 0.18 + Math.cos(elapsed * 0.95) * 0.1;
         bookRight.position.y = -0.08 + Math.sin(elapsed * 1.1 + 1.4) * 0.08;
         tablet.position.y = 0.55 + Math.cos(elapsed * 0.8 + 0.5) * 0.07;
+
+        // Gentle opening cover & staggered page flip animation
+        const openCycle = (Math.sin(elapsed * 0.65 - 0.8) + 1) * 0.5;
+        coverHinge.rotation.y = -0.15 - openCycle * 1.85;
+        const flipA = (elapsed * 0.42) % 1;
+        const flipB = (elapsed * 0.42 + 0.5) % 1;
+        pageHingeA.rotation.y = -THREE.MathUtils.smoothstep(flipA, 0.15, 0.85) * 2.15;
+        pageHingeB.rotation.y = -THREE.MathUtils.smoothstep(flipB, 0.15, 0.85) * 2.05;
+        pageHingeA.visible = openCycle > 0.22;
+        pageHingeB.visible = openCycle > 0.22;
 
         controls.update();
         renderer.render(scene, camera);

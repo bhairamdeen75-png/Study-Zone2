@@ -22,6 +22,7 @@ export function StudioSection({
   onNavigate,
 }: StudioSectionProps) {
   const [filter, setFilter] = useState<CategoryFilter>('All');
+  const [activeAreaId, setActiveAreaId] = useState<string>(STUDIO_AREAS[0].id);
   const t = COPY[language].studio;
 
   const visibleAreas =
@@ -82,7 +83,11 @@ export function StudioSection({
               force2D={force2D}
             >
               {(controlsState) => (
-                <StudioLabCanvas force2D={force2D} controlsState={controlsState} />
+                <StudioLabCanvas
+                  activeAreaId={activeAreaId}
+                  force2D={force2D}
+                  controlsState={controlsState}
+                />
               )}
             </SceneViewport3D>
           </div>
@@ -119,30 +124,40 @@ export function StudioSection({
 
         {/* Studio Areas Grid */}
         <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {visibleAreas.map((area) => (
-            <article
-              key={area.id}
-              className="rounded-xl panel-surface p-6 flex flex-col justify-between hover:border-fuchsia-400/35 transition-colors"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 text-xs text-slate-400">
-                  <span className="font-mono tabular-nums">{area.index}</span>
-                  <span>
-                    {language === 'hi' ? area.statusLabelHi : area.statusLabelEn}
-                  </span>
+          {visibleAreas.map((area) => {
+            const isSelected = area.id === activeAreaId;
+            return (
+              <button
+                key={area.id}
+                type="button"
+                onClick={() => setActiveAreaId(area.id)}
+                aria-pressed={isSelected}
+                className={`text-left rounded-xl panel-surface p-6 flex flex-col justify-between transition-colors cursor-pointer border ${
+                  isSelected
+                    ? 'border-fuchsia-400/70 bg-fuchsia-500/10'
+                    : 'border-white/10 hover:border-fuchsia-400/35'
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 text-xs text-slate-400">
+                    <span className="font-mono tabular-nums text-fuchsia-300">{area.index}</span>
+                    <span>
+                      {language === 'hi' ? area.statusLabelHi : area.statusLabelEn}
+                    </span>
+                  </div>
+                  <h3 className="mt-3 text-lg font-semibold text-white">
+                    {language === 'hi' ? area.titleHi : area.title}
+                  </h3>
+                  <p className="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    {language === 'hi' ? area.descriptionHi : area.descriptionEn}
+                  </p>
                 </div>
-                <h3 className="mt-3 text-lg font-semibold text-white">
-                  {language === 'hi' ? area.titleHi : area.title}
-                </h3>
-                <p className="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  {language === 'hi' ? area.descriptionHi : area.descriptionEn}
+                <p className="mt-5 pt-4 border-t border-white/[0.06] text-xs text-slate-400">
+                  {area.items.join(' · ')}
                 </p>
-              </div>
-              <p className="mt-5 pt-4 border-t border-white/[0.06] text-xs text-slate-400">
-                {area.items.join(' · ')}
-              </p>
-            </article>
-          ))}
+              </button>
+            );
+          })}
         </div>
       </div>
     </section>

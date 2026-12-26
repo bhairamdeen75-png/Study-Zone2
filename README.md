@@ -27,11 +27,8 @@ npm run dev
 # Run pure-logic unit tests
 npx tsx --test src/utils/universeLogic.test.ts
 
-# Build for root hosting
+# Build for production (Vercel root path "/")
 npm run build
-
-# Build for GitHub Pages subdirectory (/Study-Zone/)
-VITE_BASE_PATH=/Study-Zone/ npm run build
 ```
 
 ## Structure
@@ -43,7 +40,7 @@ VITE_BASE_PATH=/Study-Zone/ npm run build
 - `src/scenes/` — Modular Three.js scenes (`HeroUniverseScene`, `EcosystemCanvas`, `KushAiOrbCanvas`, `StudioLabCanvas`, `TeamVbBrandCanvas`).
 - `src/components/` — Navbar, Footer, Study Zone dual-phone showcase, Kush AI, Studio, TEAMVB, Ecosystem map, Download band, Download popup, Lightbox modal.
 - `src/pages/` — Help & Support page and transparent Legal pages (Privacy Policy, Terms & Conditions, Advertising Disclosure).
-- `.github/workflows/deploy.yml` — Automated GitHub Pages build & deploy workflow.
+- `vercel.json` — Vercel Vite build and SPA rewrite configuration.
 - `ANDROID_WEBVIEW_GUIDE.md` — Safe WebView integration guide for Study Zone native Android.
 
 ## Transparency Notes

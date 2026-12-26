@@ -117,3 +117,38 @@ test('computeHeroStage clamps progress and smoothly transitions ecosystem labels
   assert.equal(start.accentHueMix, 0);
   assert.equal(end.accentHueMix, 1);
 });
+
+test('founders route and brand data integrity follow honest constraints', async () => {
+  const { FOUNDERS, STUDY_ZONE_MODULES, KUSH_AI_GURU_MODES, SUPPORT_FAQS } = await import(
+    '../data/brand'
+  );
+
+  assert.equal(normalizeRouteFromHash('#/founders'), '/founders');
+  assert.equal(normalizeRouteFromHash('#/FOUNDERS/'), '/founders');
+  const foundersMeta = getRouteMeta('/founders');
+  assert.match(foundersMeta.title, /Founders/);
+  assert.match(foundersMeta.description, /Bhairamdeen Kushwaha/);
+  assert.match(foundersMeta.description, /Vikas Vishwakarma/);
+
+  assert.equal(FOUNDERS.length, 2);
+  assert.equal(FOUNDERS[0].initials, 'BK');
+  assert.equal(FOUNDERS[1].initials, 'VV');
+  for (const f of FOUNDERS) {
+    assert.equal(f.bioEn, '');
+    assert.equal(f.messageEn, '');
+  }
+
+  assert.equal(STUDY_ZONE_MODULES.length, 8);
+  for (const m of STUDY_ZONE_MODULES) {
+    assert.ok(m.benefitEn.length > 10);
+    assert.ok(m.benefitHi.length > 10);
+    assert.equal(m.howToUseEn.length, 3);
+    assert.equal(m.howToUseHi.length, 3);
+  }
+
+  assert.equal(KUSH_AI_GURU_MODES.length, 7);
+  const uniqueShapes = new Set(KUSH_AI_GURU_MODES.map((g) => g.shapeVariant));
+  assert.equal(uniqueShapes.size, 7);
+  assert.ok(SUPPORT_FAQS.length >= 6);
+});
+

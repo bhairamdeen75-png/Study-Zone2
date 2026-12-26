@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowLeft, ArrowUpRight, BookOpen, Download, Maximize2 } from 'lucide-react';
-import { BRAND_ASSETS, OFFICIAL_LINKS, assetUrl } from '../data/brand';
+import { BRAND_ASSETS, DAY_IN_LIFE_STEPS, OFFICIAL_LINKS, STUDY_ZONE_MODULES, assetUrl } from '../data/brand';
 import {
   BOOKS_STORE_HIGHLIGHTS,
   STUDY_ZONE_FULL_FEATURES,
@@ -272,6 +272,69 @@ export function StudyZonePage({
         <p className="mt-8 text-xs text-slate-400 leading-relaxed max-w-3xl">
           Ownership transparency: Third-party textbooks, state board syllabi, and reference publications remain the property of their respective authors and publishers. TEAMVB does not claim publishing ownership or authorization unless explicitly held.
         </p>
+      </section>
+
+      {/* 8 Modules: Benefit & 3-Step How to Use */}
+      <section className="mt-20 px-5 sm:px-8 max-w-7xl mx-auto">
+        <h2 className="text-2xl sm:text-3xl font-semibold text-white">
+          {language === 'hi' ? 'कैसे इस्तेमाल करें — 8 मॉड्यूल्स' : 'How to Use — All 8 Modules'}
+        </h2>
+        <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+          {STUDY_ZONE_MODULES.map((mod) => (
+            <div key={mod.id} className="rounded-2xl panel-surface p-6">
+              <div className="flex items-center justify-between">
+                <h3 className="text-lg font-semibold text-white">
+                  {language === 'hi' ? mod.titleHi : mod.titleEn}
+                </h3>
+                <span className="text-xs font-mono text-cyan-300">{mod.index}</span>
+              </div>
+              <p className="mt-2 text-xs sm:text-sm text-cyan-200/90">
+                <span className="font-semibold">
+                  {language === 'hi' ? 'Student ko fayda: ' : 'Student benefit: '}
+                </span>
+                {language === 'hi' ? mod.benefitHi : mod.benefitEn}
+              </p>
+              <ol className="mt-4 space-y-2 text-xs sm:text-sm text-slate-300">
+                {(language === 'hi' ? mod.howToUseHi : mod.howToUseEn).map((step, i) => (
+                  <li key={step} className="flex items-start gap-2.5">
+                    <span className="font-mono text-cyan-300 shrink-0">{i + 1}.</span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Ek Student Ka Din (Explicitly Example, NOT Review) */}
+      <section className="mt-20 px-5 sm:px-8 max-w-7xl mx-auto">
+        <div className="rounded-3xl panel-surface p-7 sm:p-10">
+          <p className="text-xs font-medium text-cyan-300">
+            {language === 'hi'
+              ? 'उदाहरण दिनचर्या · रिव्यू नहीं है'
+              : 'Illustrative Example Routine · Not a Review'}
+          </p>
+          <h2 className="mt-1.5 text-2xl sm:text-3xl font-semibold text-white">
+            {language === 'hi' ? 'एक छात्र का दिन' : 'Ek Student ka Din'}
+          </h2>
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            {DAY_IN_LIFE_STEPS.map((item) => (
+              <div key={item.step} className="rounded-xl bg-white/[0.03] border border-white/10 p-4">
+                <div className="flex items-center justify-between text-xs text-cyan-300 font-mono">
+                  <span>{item.step}</span>
+                  <span>{language === 'hi' ? item.timeHi : item.timeEn}</span>
+                </div>
+                <h3 className="mt-2.5 text-sm font-semibold text-white">
+                  {language === 'hi' ? item.titleHi : item.titleEn}
+                </h3>
+                <p className="mt-1.5 text-xs text-slate-400 leading-relaxed">
+                  {language === 'hi' ? item.descHi : item.descEn}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
       <DownloadBand language={language} />

@@ -6,6 +6,7 @@ export interface CopyBundle {
     kushAi: string;
     studio: string;
     ecosystem: string;
+    founders: string;
     support: string;
     download: string;
     home: string;
@@ -24,6 +25,8 @@ export interface CopyBundle {
     scrollIndicator: string;
     mode3d: string;
     mode2d: string;
+    reduceMotionOn: string;
+    reduceMotionOff: string;
   };
   studyZone: {
     kicker: string;
@@ -117,6 +120,7 @@ export const COPY: Record<Language, CopyBundle> = {
       kushAi: 'Kush AI',
       studio: 'Studio',
       ecosystem: 'Ecosystem',
+      founders: 'Founders',
       support: 'Support',
       download: 'Download App',
       home: 'Home',
@@ -135,6 +139,8 @@ export const COPY: Record<Language, CopyBundle> = {
       scrollIndicator: 'Scroll to explore',
       mode3d: '3D View',
       mode2d: '2D Lite',
+      reduceMotionOn: 'Motion Reduced',
+      reduceMotionOff: 'Reduce Motion',
     },
     studyZone: {
       kicker: 'Flagship Product',
@@ -233,6 +239,7 @@ export const COPY: Record<Language, CopyBundle> = {
       kushAi: 'कुश एआई',
       studio: 'स्टूडियो',
       ecosystem: 'इकोसिस्टम',
+      founders: 'फाउंडर्स',
       support: 'सहायता',
       download: 'ऐप डाउनलोड',
       home: 'होम',
@@ -251,6 +258,8 @@ export const COPY: Record<Language, CopyBundle> = {
       scrollIndicator: 'एक्सप्लोर करने के लिए स्क्रॉल करें',
       mode3d: '3D दृश्य',
       mode2d: '2D लाइट',
+      reduceMotionOn: 'एनीमेशन कम है',
+      reduceMotionOff: 'एनीमेशन कम करें',
     },
     studyZone: {
       kicker: 'प्रमुख उत्पाद',

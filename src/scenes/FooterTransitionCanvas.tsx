@@ -147,6 +147,28 @@ export function FooterTransitionCanvas({ force2D = false }: FooterTransitionCanv
       scene.add(m);
     }
 
+    // Concentric converging portal vortex rings
+    const vortexGroup = new THREE.Group();
+    vortexGroup.position.z = -0.75;
+    scene.add(vortexGroup);
+    const vortexRings: THREE.Mesh[] = [];
+    const vortexColors = [0x06b6d4, 0x3b82f6, 0x8b5cf6, 0xd946ef, 0x22d3ee];
+    for (let i = 0; i < 5; i++) {
+      const vMat = new THREE.MeshStandardMaterial({
+        color: vortexColors[i % vortexColors.length],
+        emissive: vortexColors[i % vortexColors.length],
+        emissiveIntensity: 0.9,
+        transparent: true,
+        opacity: 0.45,
+        roughness: 0.25,
+        metalness: 0.6,
+      });
+      const vRing = new THREE.Mesh(new THREE.TorusGeometry(1.1 + i * 0.42, 0.018, 10, 72), vMat);
+      vRing.userData = { phase: i * 0.2 };
+      vortexRings.push(vRing);
+      vortexGroup.add(vRing);
+    }
+
     // Light instanced particles
     const count = 48;
     const dust = new THREE.InstancedMesh(
@@ -195,6 +217,15 @@ export function FooterTransitionCanvas({ force2D = false }: FooterTransitionCanv
         elapsed += dt;
         centerGroup.rotation.y = Math.sin(elapsed * 0.65) * 0.35;
         centerGroup.position.y = Math.sin(elapsed * 1.1) * 0.08;
+        vortexGroup.rotation.z += dt * 0.22;
+        for (let i = 0; i < vortexRings.length; i++) {
+          const r = vortexRings[i];
+          const t = (elapsed * 0.26 + r.userData.phase) % 1;
+          const scale = 1.65 - t * 1.2;
+          r.scale.setScalar(scale);
+          r.position.z = -1.6 + t * 1.8;
+          (r.material as THREE.MeshStandardMaterial).opacity = Math.sin(t * Math.PI) * 0.55;
+        }
         for (const s of shapes) {
           s.rotation.y += dt * 0.55;
           s.rotation.x += dt * 0.3;

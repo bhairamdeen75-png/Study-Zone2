@@ -11,6 +11,7 @@ import {
   createStudioRenderer,
   detectSoftwareGl,
   disposeSceneResources,
+  isMobileViewport,
   isWebGLAvailable,
   loadSafeTexture,
 } from '../utils/webgl';
@@ -365,8 +366,120 @@ export function HeroUniverseScene({
       orbitGroup.add(tile);
     }
 
-    // Instanced educational particle cloud (120 motes)
-    const particleCount = 120;
+    // Subtle cosmic nebula glow backdrop
+    const nebCanvas = document.createElement('canvas');
+    nebCanvas.width = 256;
+    nebCanvas.height = 256;
+    const nCtx = nebCanvas.getContext('2d');
+    if (nCtx) {
+      const grad = nCtx.createRadialGradient(128, 128, 10, 128, 128, 124);
+      grad.addColorStop(0, 'rgba(124,58,237,0.34)');
+      grad.addColorStop(0.45, 'rgba(6,182,212,0.16)');
+      grad.addColorStop(1, 'rgba(4,7,18,0)');
+      nCtx.fillStyle = grad;
+      nCtx.fillRect(0, 0, 256, 256);
+    }
+    const nebTex = new THREE.CanvasTexture(nebCanvas);
+    nebTex.colorSpace = THREE.SRGBColorSpace;
+    const nebulaBackdrop = new THREE.Mesh(
+      new THREE.PlaneGeometry(18, 11),
+      new THREE.MeshBasicMaterial({ map: nebTex, transparent: true, depthWrite: false, opacity: 0.72 })
+    );
+    nebulaBackdrop.position.set(0, 0.2, -5.2);
+    scene.add(nebulaBackdrop);
+
+    // Central TEAMVB core disc nestled behind book & phone
+    const coreDiscGroup = new THREE.Group();
+    coreDiscGroup.position.set(0.18, 0.35, -1.6);
+    const vbTex = loadSafeTexture(assetUrl(BRAND_ASSETS.teamvbLogo), renderer);
+    const vbRim = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.95, 0.95, 0.12, 36),
+      chassisMetalMat
+    );
+    vbRim.rotation.x = Math.PI / 2;
+    coreDiscGroup.add(vbRim);
+    const vbFace = new THREE.Mesh(
+      new THREE.CircleGeometry(0.86, 36),
+      new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        map: vbTex,
+        emissive: 0xffffff,
+        emissiveMap: vbTex,
+        emissiveIntensity: 0.22,
+        roughness: 0.28,
+      })
+    );
+    vbFace.position.z = 0.07;
+    coreDiscGroup.add(vbFace);
+    const vbHalo = new THREE.Mesh(new THREE.TorusGeometry(1.12, 0.02, 10, 64), ringCyanMat);
+    coreDiscGroup.add(vbHalo);
+    universeRoot.add(coreDiscGroup);
+
+    // Orbiting 3D Pencil
+    const pencilGroup = new THREE.Group();
+    const pencilShaft = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.09, 0.09, 1.1, 6),
+      new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.45, metalness: 0.15, emissive: 0x78350f, emissiveIntensity: 0.2 })
+    );
+    const pencilTip = new THREE.Mesh(
+      new THREE.ConeGeometry(0.09, 0.28, 6),
+      new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.7 })
+    );
+    pencilTip.position.y = 0.69;
+    const pencilLead = new THREE.Mesh(
+      new THREE.ConeGeometry(0.032, 0.1, 6),
+      new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 })
+    );
+    pencilLead.position.y = 0.82;
+    const pencilBand = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.094, 0.094, 0.12, 12),
+      chromeTrimMat
+    );
+    pencilBand.position.y = -0.6;
+    const pencilEraser = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.088, 0.088, 0.14, 12),
+      new THREE.MeshStandardMaterial({ color: 0xf43f5e, roughness: 0.78 })
+    );
+    pencilEraser.position.y = -0.72;
+    pencilGroup.add(pencilShaft, pencilTip, pencilLead, pencilBand, pencilEraser);
+    pencilGroup.rotation.z = -0.65;
+    orbitGroup.add(pencilGroup);
+
+    // Orbiting 3D Atom Model
+    const atomGroup = new THREE.Group();
+    const atomNucleus = new THREE.Mesh(
+      new THREE.SphereGeometry(0.18, 18, 18),
+      new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x06b6d4, emissiveIntensity: 1.0, roughness: 0.2 })
+    );
+    atomGroup.add(atomNucleus);
+    const atomRingGeo = new THREE.TorusGeometry(0.46, 0.014, 8, 48);
+    for (let i = 0; i < 3; i++) {
+      const aRing = new THREE.Mesh(atomRingGeo, i === 0 ? ringCyanMat : ringVioletMat);
+      aRing.rotation.set(i * 1.04, i * 0.7, 0.3);
+      atomGroup.add(aRing);
+    }
+    orbitGroup.add(atomGroup);
+
+    // Orbiting glowing Kush AI Orb
+    const aiOrbGroup = new THREE.Group();
+    const aiOrbMesh = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(0.32, 1),
+      new THREE.MeshStandardMaterial({
+        color: 0xc084fc,
+        emissive: 0x7c3aed,
+        emissiveIntensity: 1.0,
+        roughness: 0.18,
+        metalness: 0.55,
+      })
+    );
+    const aiOrbRing = new THREE.Mesh(new THREE.TorusGeometry(0.48, 0.016, 8, 40), ringVioletMat);
+    aiOrbRing.rotation.x = Math.PI * 0.38;
+    aiOrbGroup.add(aiOrbMesh, aiOrbRing);
+    orbitGroup.add(aiOrbGroup);
+
+    // Instanced educational particle cloud (fewer on mobile for budget Android smoothness)
+    const isMobile = isMobileViewport();
+    const particleCount = isMobile ? 56 : 120;
     const moteGeo = new THREE.OctahedronGeometry(0.04, 0);
     const moteMat = new THREE.MeshStandardMaterial({
       color: 0xffffff,
@@ -569,9 +682,27 @@ export function HeroUniverseScene({
           dt
         );
 
-        // Orbit rings & knowledge tiles
+        // Orbit rings, TEAMVB core, pencil, atom, AI orb & knowledge tiles
         ring1.rotation.z += dt * 0.14;
         ring2.rotation.z -= dt * 0.1;
+        coreDiscGroup.rotation.y = Math.sin(elapsed * 0.5) * 0.28;
+        coreDiscGroup.position.y = 0.35 + Math.sin(elapsed * 0.7) * 0.08;
+        vbHalo.rotation.z += dt * 0.4;
+
+        const pA = elapsed * 0.26 + 0.4;
+        pencilGroup.position.set(Math.cos(pA) * 3.15, 1.35 + Math.sin(elapsed * 1.1) * 0.2, Math.sin(pA) * 1.1);
+        pencilGroup.rotation.y = elapsed * 0.65;
+
+        const atA = elapsed * 0.22 + 2.4;
+        atomGroup.position.set(Math.cos(atA) * 3.05, -0.85 + Math.cos(elapsed * 1.2) * 0.2, Math.sin(atA) * 1.25);
+        atomGroup.rotation.y += dt * 0.9;
+        atomGroup.rotation.x += dt * 0.4;
+
+        const orbA = elapsed * 0.29 + 4.3;
+        aiOrbGroup.position.set(Math.cos(orbA) * 2.8, 0.95 + Math.sin(elapsed * 1.4) * 0.18, Math.sin(orbA) * 1.35);
+        aiOrbMesh.rotation.y += dt * 0.85;
+        aiOrbRing.rotation.z -= dt * 0.7;
+
         for (const tile of floatingCards) {
           const ud = tile.userData;
           const a = ud.angle + elapsed * ud.speed;
@@ -596,8 +727,12 @@ export function HeroUniverseScene({
         ringCyanMat.emissive.copy(_workingColor);
         lineMat.color.copy(_workingColor);
 
-        // Subtle camera look parallax
-        _vec3.set(0.18 + pointerX * 0.32, 0.35 - pointerY * 0.2, 9.6 - scrollRef.current * 0.75);
+        // Subtle camera look parallax & scroll zoom-in
+        _vec3.set(
+          0.18 + pointerX * 0.32,
+          0.35 - pointerY * 0.2,
+          9.6 - scrollRef.current * 1.45
+        );
         camera.position.lerp(_vec3, 1 - Math.exp(-3.2 * dt));
         camera.lookAt(0.15, -0.05, 0);
 

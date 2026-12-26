@@ -164,6 +164,11 @@ export function Footer({ language, onNavigate }: FooterProps) {
                   {nav.teamvb}
                 </a>
               </li>
+              <li>
+                <a href="#/founders" onClick={go('/founders')} className="hover:text-cyan-300 transition-colors">
+                  {nav.founders}
+                </a>
+              </li>
             </ul>
           </div>
 

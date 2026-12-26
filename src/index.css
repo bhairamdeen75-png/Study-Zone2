@@ -117,16 +117,16 @@
 
 /* Solid translucent panel surface (NO backdrop-blur over WebGL canvases) */
 .panel-surface {
-  background-color: rgba(11, 18, 38, 0.86);
+  background-color: rgba(8, 14, 36, 0.88);
   border: 1px solid rgba(148, 163, 184, 0.14);
 }
 
 .panel-surface-strong {
-  background-color: rgba(9, 14, 31, 0.94);
+  background-color: rgba(8, 14, 36, 0.96);
   border: 1px solid rgba(148, 163, 184, 0.18);
 }
 
-/* Clean CSS 3D perspective helper */
+/* Clean CSS 3D perspective & flip card helpers */
 .perspective-1200 {
   perspective: 1200px;
 }
@@ -135,14 +135,73 @@
   transform-style: preserve-3d;
 }
 
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Portal fade transition between routes */
+@keyframes portal-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-portal-enter {
+  animation: portal-enter 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Mobile press ripple */
+@keyframes tap-ripple {
+  from {
+    transform: scale(0);
+    opacity: 0.45;
+  }
+  to {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+.tap-ripple-ring {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.55) 0%, transparent 70%);
+  animation: tap-ripple 520ms ease-out forwards;
+}
+
+/* Subtle loader progress sweep */
+@keyframes loader-sweep {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-loader-sweep {
+  animation: loader-sweep 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 /* Starfield fallback background for 2D / WebGL-unavailable mode */
 .cosmos-grid-bg {
   background-image:
     radial-gradient(ellipse 60% 45% at 50% 15%, rgba(37, 99, 235, 0.22), transparent 70%),
     radial-gradient(ellipse 40% 35% at 80% 45%, rgba(124, 58, 237, 0.18), transparent 65%),
     radial-gradient(ellipse 35% 30% at 18% 65%, rgba(6, 182, 212, 0.14), transparent 60%),
-    linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+    linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 100% 100%, 64px 64px, 64px 64px;
 }
 

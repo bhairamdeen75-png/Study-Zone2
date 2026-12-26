@@ -9,6 +9,7 @@ export type AppRoute =
   | '/kush-ai'
   | '/kush-ai-studio'
   | '/teamvb'
+  | '/founders'
   | '/support'
   | '/privacy'
   | '/terms'
@@ -20,6 +21,7 @@ export const VALID_ROUTES: readonly AppRoute[] = [
   '/kush-ai',
   '/kush-ai-studio',
   '/teamvb',
+  '/founders',
   '/support',
   '/privacy',
   '/terms',
@@ -70,7 +72,13 @@ export function getRouteMeta(route: AppRoute): RouteMeta {
       return {
         title: 'Meet TEAMVB — Build. Learn. Grow.',
         description:
-          'Learn about TEAMVB, the development identity behind Study Zone, Kush AI, and Kush AI Studio, including philosophy, roadmap, and contact channels.',
+          'Learn about TEAMVB, the development team behind Study Zone, Kush AI, and Kush AI Studio, including mission, vision, values, founders, and roadmap.',
+      };
+    case '/founders':
+      return {
+        title: 'Meet the Founders — Bhairamdeen Kushwaha & Vikas Vishwakarma | TEAMVB',
+        description:
+          'Meet the founders of TEAMVB, Bhairamdeen Kushwaha and Vikas Vishwakarma, building Study Zone, Kush AI, and Kush AI Studio with other team members.',
       };
     case '/support':
       return {
